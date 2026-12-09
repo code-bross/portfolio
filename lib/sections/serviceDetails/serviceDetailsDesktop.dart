@@ -100,8 +100,14 @@ class ServicesShowCase extends StatefulWidget {
 class _ServicesShowCaseState extends State<ServicesShowCase> {
   final carousel.CarouselSliderController _carouselController =
       carousel.CarouselSliderController();
-  int _currentIndex = 0;
+  final ValueNotifier<int> _currentIndex = ValueNotifier<int>(0);
   bool _autoPlay = true;
+
+  @override
+  void dispose() {
+    _currentIndex.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -156,63 +162,69 @@ class _ServicesShowCaseState extends State<ServicesShowCase> {
             ],
           ),
           const SizedBox(height: 15.0),
-          InkWell(
-            onTap: () {},
-            mouseCursor: MouseCursor.defer,
-            onHover: (hovering) {
-              if (_autoPlay == hovering) {
-                setState(() {
-                  _autoPlay = !hovering;
-                });
-              }
-            },
-            child: RepaintBoundary(
-              child: SizedBox(
-                height: screenSize.height * 0.55,
-                width: screenSize.width,
-                child: Align(
-                  alignment: Alignment.center,
-                  child: carousel.CarouselSlider.builder(
-                    itemCount: widget.projectModel.storeImages.length,
-                    carouselController: _carouselController,
-                    itemBuilder: (context, index, i) => Image.asset(
-                      widget.projectModel.storeImages[index],
-                      height: 300.0,
-                      cacheHeight: cacheHeight,
-                      filterQuality: FilterQuality.medium,
-                      gaplessPlayback: true,
+          SelectionContainer.disabled(
+            child: InkWell(
+              onTap: () {},
+              mouseCursor: MouseCursor.defer,
+              onHover: (hovering) {
+                if (_autoPlay == hovering) {
+                  setState(() {
+                    _autoPlay = !hovering;
+                  });
+                }
+              },
+              child: RepaintBoundary(
+                child: SizedBox(
+                  height: screenSize.height * 0.55,
+                  width: screenSize.width,
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: carousel.CarouselSlider.builder(
+                      itemCount: widget.projectModel.storeImages.length,
+                      carouselController: _carouselController,
+                      itemBuilder: (context, index, i) => Image.asset(
+                        widget.projectModel.storeImages[index],
+                        height: 300.0,
+                        cacheHeight: cacheHeight,
+                        filterQuality: FilterQuality.medium,
+                        gaplessPlayback: true,
+                      ),
+                      options: carousel.CarouselOptions(
+                          autoPlay: _autoPlay,
+                          autoPlayInterval: const Duration(seconds: 3),
+                          enlargeCenterPage: true,
+                          onPageChanged: (index, reason) {
+                            _currentIndex.value = index;
+                          }),
                     ),
-                    options: carousel.CarouselOptions(
-                        autoPlay: _autoPlay,
-                        autoPlayInterval: const Duration(seconds: 3),
-                        enlargeCenterPage: true,
-                        onPageChanged: (index, reason) {
-                          setState(() {
-                            _currentIndex = index;
-                          });
-                        }),
                   ),
                 ),
               ),
             ),
           ),
           const SizedBox(height: 20.0),
-          Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(widget.projectModel.storeImages.length, (index) {
-                return AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
-                  width: _currentIndex == index ? 25.0 : 7.0,
-                  height: 7.0,
-                  margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 2.0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(360),
-                    color: _currentIndex == index
-                        ? kPrimaryColor
-                        : kPrimaryColor.withAlpha(100),
-                  ),
-                );
-              })),
+          ValueListenableBuilder<int>(
+            valueListenable: _currentIndex,
+            builder: (context, currentIndex, _) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(widget.projectModel.storeImages.length, (index) {
+                  return AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: currentIndex == index ? 25.0 : 7.0,
+                    height: 7.0,
+                    margin: const EdgeInsets.symmetric(vertical: 10.0, horizontal: 2.0),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(360),
+                      color: currentIndex == index
+                          ? kPrimaryColor
+                          : kPrimaryColor.withAlpha(100),
+                    ),
+                  );
+                }),
+              );
+            },
+          ),
         ],
       ),
     );

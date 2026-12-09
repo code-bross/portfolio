@@ -20,7 +20,13 @@ class ServiceDetailsMobile extends StatefulWidget {
 class _ServiceDetailsMobileState extends State<ServiceDetailsMobile> {
   final CarouselSliderController _carouselController =
       CarouselSliderController();
-  int _currentIndex = 0;
+  final ValueNotifier<int> _currentIndex = ValueNotifier<int>(0);
+
+  @override
+  void dispose() {
+    _currentIndex.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,47 +68,52 @@ class _ServiceDetailsMobileState extends State<ServiceDetailsMobile> {
                         _themeProvider.lightTheme ? Colors.black : Colors.white,
                   ),
                 ),
-                RepaintBoundary(
-                  child: carousel.CarouselSlider.builder(
-                    itemCount: widget.projectModel.storeImages.length,
-                    carouselController: _carouselController,
-                    itemBuilder: (context, index, i) => Image.asset(
-                      widget.projectModel.storeImages[index],
-                      height: 100.0,
-                      cacheHeight: cacheHeight,
-                      filterQuality: FilterQuality.medium,
-                      gaplessPlayback: true,
-                    ),
-                    options: carousel.CarouselOptions(
-                      autoPlay: true,
-                      autoPlayInterval: const Duration(seconds: 3),
-                      enlargeCenterPage: true,
-                      onPageChanged: (index, reason) {
-                        setState(() {
-                          _currentIndex = index;
-                        });
-                      },
+                SelectionContainer.disabled(
+                  child: RepaintBoundary(
+                    child: carousel.CarouselSlider.builder(
+                      itemCount: widget.projectModel.storeImages.length,
+                      carouselController: _carouselController,
+                      itemBuilder: (context, index, i) => Image.asset(
+                        widget.projectModel.storeImages[index],
+                        height: 100.0,
+                        cacheHeight: cacheHeight,
+                        filterQuality: FilterQuality.medium,
+                        gaplessPlayback: true,
+                      ),
+                      options: carousel.CarouselOptions(
+                        autoPlay: true,
+                        autoPlayInterval: const Duration(seconds: 3),
+                        enlargeCenterPage: true,
+                        onPageChanged: (index, reason) {
+                          _currentIndex.value = index;
+                        },
+                      ),
                     ),
                   ),
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(
-                      widget.projectModel.storeImages.length, (index) {
-                    return AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      width: _currentIndex == index ? 25.0 : 7.0,
-                      height: 7.0,
-                      margin: const EdgeInsets.symmetric(
-                          vertical: 10.0, horizontal: 2.0),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(360),
-                        color: _currentIndex == index
-                            ? kPrimaryColor
-                            : kPrimaryColor.withAlpha(100),
-                      ),
+                ValueListenableBuilder<int>(
+                  valueListenable: _currentIndex,
+                  builder: (context, currentIndex, _) {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(
+                          widget.projectModel.storeImages.length, (index) {
+                        return AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          width: currentIndex == index ? 25.0 : 7.0,
+                          height: 7.0,
+                          margin: const EdgeInsets.symmetric(
+                              vertical: 10.0, horizontal: 2.0),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(360),
+                            color: currentIndex == index
+                                ? kPrimaryColor
+                                : kPrimaryColor.withAlpha(100),
+                          ),
+                        );
+                      }),
                     );
-                  }),
+                  },
                 ),
                 Row(
                   mainAxisSize: MainAxisSize.min,

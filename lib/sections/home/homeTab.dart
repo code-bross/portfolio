@@ -76,29 +76,31 @@ class HomeTab extends StatelessWidget {
                         _themeProvider.lightTheme ? Colors.black : Colors.white,
                   ),
                 ),
-                RepaintBoundary(
-                  child: Row(
-                    children: [
-                      Icon(
-                        Icons.play_arrow_rounded,
-                        color: kPrimaryColor,
-                      ),
-                      AnimatedTextKit(
-                          isRepeatingAnimation: false,
-                          pause: const Duration(milliseconds: 200),
-                          animatedTexts: host.positions
-                              .map((e) => TypewriterAnimatedText(
-                                    e,
-                                    textStyle: montserratStyle(
-                                      fontSize: height * 0.03,
-                                      fontWeight: FontWeight.w200,
-                                      color: _themeProvider.lightTheme
-                                          ? Colors.black
-                                          : Colors.white,
-                                    ),
-                                  ))
-                              .toList()),
-                    ],
+                SelectionContainer.disabled(
+                  child: RepaintBoundary(
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.play_arrow_rounded,
+                          color: kPrimaryColor,
+                        ),
+                        AnimatedTextKit(
+                            isRepeatingAnimation: false,
+                            pause: const Duration(milliseconds: 200),
+                            animatedTexts: host.positions
+                                .map((e) => TypewriterAnimatedText(
+                                      e,
+                                      textStyle: montserratStyle(
+                                        fontSize: height * 0.03,
+                                        fontWeight: FontWeight.w200,
+                                        color: _themeProvider.lightTheme
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
+                                    ))
+                                .toList()),
+                      ],
+                    ),
                   ),
                 ),
                 SizedBox(

@@ -18,27 +18,29 @@ class ContactMobileTab extends StatelessWidget {
           CustomSectionHeading(text: "\nContacts"),
           CustomSectionSubHeading(
               text: "\n\n"),
-          CarouselSlider.builder(
-            itemCount: 3,
-            itemBuilder: (BuildContext context, int itemIndex, int i) =>
-                Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10.0),
-              child: ProjectCard(
-                cardWidth: width > 480 ? width * 0.5 : width * 0.8,
-                cardHeight: width < 480 ? height * 0.28 : height * 0.25,
-                projectIconData: kContactIcons[i],
-                projectModel: ProjectModel(kContactTitles[i],
-                    kContactDetails[i], '', '', '','',[]),
+          RepaintBoundary(
+            child: CarouselSlider.builder(
+              itemCount: 3,
+              itemBuilder: (BuildContext context, int itemIndex, int i) =>
+                  Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10.0),
+                child: ProjectCard(
+                  cardWidth: width > 480 ? width * 0.5 : width * 0.8,
+                  cardHeight: width < 480 ? height * 0.28 : height * 0.25,
+                  projectIconData: kContactIcons[i],
+                  projectModel: ProjectModel(kContactTitles[i],
+                      kContactDetails[i], '', '', '','',[]),
+                ),
               ),
+              options: CarouselOptions(
+                  height: height * 0.3,
+                  autoPlay: true,
+                  autoPlayInterval: Duration(seconds: 5),
+                  enlargeCenterPage: true,
+                  autoPlayCurve: Curves.fastOutSlowIn,
+                  autoPlayAnimationDuration: Duration(milliseconds: 800),
+                  enableInfiniteScroll: false),
             ),
-            options: CarouselOptions(
-                height: height * 0.3,
-                autoPlay: true,
-                autoPlayInterval: Duration(seconds: 5),
-                enlargeCenterPage: true,
-                autoPlayCurve: Curves.fastOutSlowIn,
-                autoPlayAnimationDuration: Duration(milliseconds: 800),
-                enableInfiniteScroll: false),
           ),
         ],
       ),

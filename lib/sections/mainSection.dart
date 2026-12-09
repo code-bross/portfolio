@@ -126,20 +126,20 @@ class _MainPageState extends State<MainPage> {
       drawer: MediaQuery.of(context).size.width < 1100
           ? _appBarMobile(_themeProv)
           : null,
-      body: SelectionArea(
-        child: Stack(
-          children: [
-            SectionsBody(
+      body: Stack(
+        children: [
+          SelectionArea(
+            child: SectionsBody(
               scrollController: _scrollController,
               sectionsLength: _sectionsName.length + 1,
               sectionWidget: sectionWidget,
             ),
-            ScrollToTop(
-              scrollController: _scrollController,
-              onPressed: () => _scroll(0),
-            ),
-          ],
-        ),
+          ),
+          ScrollToTop(
+            scrollController: _scrollController,
+            onPressed: () => _scroll(0),
+          ),
+        ],
       ),
     );
   }
@@ -345,6 +345,7 @@ class SectionsBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       controller: scrollController,
+      cacheExtent: 5000,
       children: List.generate(sectionsLength, sectionWidget),
     );
   }

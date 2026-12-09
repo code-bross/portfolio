@@ -40,85 +40,59 @@ class _ServiceCardState extends State<ServiceCard> {
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
 
-    return InkWell(
-      onTap: () {
-        // Open the service link if available
-        if (widget.serviceLink != null && widget.serviceLink!.isNotEmpty) {
-          _launchURL(widget.serviceLink!);
-        }
-      },
-      onHover: (isHovering) {
-        setState(() {
-          isHover = isHovering;
-        });
-        cardKey.currentState?.toggleCard();
-      },
-      child: RepaintBoundary(
-        child: FlipCard(
-        flipOnTouch: kIsWeb ? false : true,
-        key: cardKey,
-        back: Container(
-          width: widget.cardWidth,
-          height: widget.cardHeight,
-          padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-          decoration: BoxDecoration(
-            color: _themeProvider.lightTheme ? Colors.white : Colors.grey[900],
-            border: Border(
-              bottom: isHover
-                  ? BorderSide(
-                      color: kPrimaryColor,
-                      width: 3.0,
-                    )
-                  : BorderSide(),
-            ),
-            boxShadow: isHover
-                ? [
-                    BoxShadow(
-                      color: kPrimaryColor.withAlpha(100),
-                      blurRadius: 12.0,
-                      offset: Offset(0.0, 0.0),
-                    )
-                  ]
-                : [
-                    BoxShadow(
-                      color: Colors.black.withAlpha(100),
-                      blurRadius: 12.0,
-                      offset: Offset(0.0, 0.0),
-                    )
-                  ],
+    final bool lightTheme = _themeProvider.lightTheme;
+    final BoxDecoration cardDecoration = BoxDecoration(
+      color: lightTheme ? Colors.white : Colors.grey[900],
+      borderRadius: BorderRadius.circular(8.0),
+      border: Border.all(
+        color: isHover
+            ? kPrimaryColor
+            : (lightTheme ? const Color(0xffe5e5e5) : const Color(0xff333333)),
+        width: isHover ? 2.0 : 1.0,
+      ),
+      boxShadow: isHover
+          ? [
+              BoxShadow(
+                color: kPrimaryColor.withAlpha(60),
+                blurRadius: 4.0,
+                offset: const Offset(0.0, 2.0),
+              )
+            ]
+          : null,
+    );
+
+    return SelectionContainer.disabled(
+      child: InkWell(
+        onTap: () {
+          // Open the service link if available
+          if (widget.serviceLink != null && widget.serviceLink!.isNotEmpty) {
+            _launchURL(widget.serviceLink!);
+          }
+        },
+        onHover: (isHovering) {
+          if (isHover != isHovering) {
+            setState(() {
+              isHover = isHovering;
+            });
+            cardKey.currentState?.toggleCard();
+          }
+        },
+        child: RepaintBoundary(
+          child: FlipCard(
+          flipOnTouch: kIsWeb ? false : true,
+          key: cardKey,
+          back: Container(
+            width: widget.cardWidth,
+            height: widget.cardHeight,
+            padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+            decoration: cardDecoration,
+            child: widget.cardBack ?? Container(), // Default to an empty container if no back widget provided
           ),
-          child: widget.cardBack ?? Container(), // Default to an empty container if no back widget provided
-        ),
-        front: Container(
-          width: widget.cardWidth,
-          height: widget.cardHeight,
-          padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-          decoration: BoxDecoration(
-            color: _themeProvider.lightTheme ? Colors.white : Colors.grey[900],
-            border: Border(
-              bottom: isHover
-                  ? BorderSide(
-                      color: kPrimaryColor,
-                      width: 3.0,
-                    )
-                  : BorderSide(),
-            ),
-            boxShadow: isHover
-                ? [
-                    BoxShadow(
-                      color: kPrimaryColor.withAlpha(100),
-                      blurRadius: 12.0,
-                      offset: Offset(0.0, 0.0),
-                    )
-                  ]
-                : [
-                    BoxShadow(
-                      color: Colors.black.withAlpha(100),
-                      blurRadius: 12.0,
-                      offset: Offset(0.0, 0.0),
-                    )
-                  ],
-          ),
+          front: Container(
+            width: widget.cardWidth,
+            height: widget.cardHeight,
+            padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+            decoration: cardDecoration,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -165,6 +139,7 @@ class _ServiceCardState extends State<ServiceCard> {
             ],
           ),
         ),
+      ),
       ),
       ),
     );

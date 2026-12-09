@@ -36,12 +36,11 @@ class HomeDesktop extends StatelessWidget {
               ),
             ),
           ),
-          SingleChildScrollView(
-            child: Container(
-              margin: EdgeInsets.fromLTRB(width * 0.1, height * 0.2, width * 0.1, 0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+          Container(
+            margin: EdgeInsets.fromLTRB(width * 0.1, height * 0.2, width * 0.1, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -94,29 +93,31 @@ class HomeDesktop extends StatelessWidget {
                     offset: const Offset(-10, 0),
                     delay: const Duration(milliseconds: 120),
                     duration: const Duration(milliseconds: 350),
-                    child: RepaintBoundary(
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.play_arrow_rounded,
-                            color: kPrimaryColor,
-                          ),
-                          AnimatedTextKit(
-                              isRepeatingAnimation: false,
-                              pause: const Duration(milliseconds: 200),
-                              animatedTexts: host.positions
-                                  .map((e) => TypewriterAnimatedText(
-                                        e,
-                                        textStyle: montserratStyle(
-                                          fontSize: height * 0.03,
-                                          fontWeight: FontWeight.w200,
-                                          color: _themeProvider.lightTheme
-                                              ? Colors.black
-                                              : Colors.white,
-                                        ),
-                                      ))
-                                  .toList())
-                        ],
+                    child: SelectionContainer.disabled(
+                      child: RepaintBoundary(
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.play_arrow_rounded,
+                              color: kPrimaryColor,
+                            ),
+                            AnimatedTextKit(
+                                isRepeatingAnimation: false,
+                                pause: const Duration(milliseconds: 200),
+                                animatedTexts: host.positions
+                                    .map((e) => TypewriterAnimatedText(
+                                          e,
+                                          textStyle: montserratStyle(
+                                            fontSize: height * 0.03,
+                                            fontWeight: FontWeight.w200,
+                                            color: _themeProvider.lightTheme
+                                                ? Colors.black
+                                                : Colors.white,
+                                          ),
+                                        ))
+                                    .toList())
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -137,8 +138,7 @@ class HomeDesktop extends StatelessWidget {
                       ),
                     ),
                   ),
-                ],
-              ),
+              ],
             ),
           ),
         ],

@@ -59,9 +59,10 @@ class _ProjectCardState extends State<ProjectCard> {
     final hasDetails = project.storeImages.isNotEmpty;
     final borderRadius = BorderRadius.circular(20);
 
-    return RepaintBoundary(
-      child: SizedBox(
-        width: widget.cardWidth,
+    return SelectionContainer.disabled(
+      child: RepaintBoundary(
+        child: SizedBox(
+          width: widget.cardWidth,
         child: Material(
           color: lightTheme ? Colors.white : const Color(0xff171717),
           shape: RoundedRectangleBorder(
@@ -165,6 +166,7 @@ class _ProjectCardState extends State<ProjectCard> {
           ),
         ),
       ),
+      ),
     );
   }
 
@@ -176,142 +178,136 @@ class _ProjectCardState extends State<ProjectCard> {
     }
     double height = MediaQuery.of(context).size.height;
     double width = MediaQuery.of(context).size.width;
+    final bool lightTheme = _themeProvider.lightTheme;
 
-    return InkWell(
-      onTap: () {
-        if (widget.projectModel.storeImages.isNotEmpty) {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (_) => ServiceDetails(
-                projectModel: widget.projectModel,
-              ),
-            ),
-          );
-        }
-      },
-      onHover: (isHovering) {
-        setState(() {
-          isHover = isHovering;
-        });
-      },
-      child: Container(
-        width: widget.cardWidth,
-        height: widget.cardHeight,
-        padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-        decoration: BoxDecoration(
-          color: _themeProvider.lightTheme ? Colors.white : Colors.grey[900],
-          border: Border(
-            bottom: isHover
-                ? BorderSide(
-                    color: kPrimaryColor,
-                    width: 3.0,
-                  )
-                : BorderSide(
-                    color: _themeProvider.lightTheme
-                        ? Colors.white
-                        : Colors.grey[900] ?? Colors.grey,
-                  ),
-          ),
-          boxShadow: isHover
-              ? [
-                  BoxShadow(
-                    color: kPrimaryColor.withAlpha(100),
-                    blurRadius: 12.0,
-                    offset: Offset(0.0, 0.0),
-                  )
-                ]
-              : [
-                  BoxShadow(
-                    color: Colors.black.withAlpha(100),
-                    blurRadius: 12.0,
-                    offset: Offset(0.0, 0.0),
-                  )
-                ],
-        ),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (widget.projectModel.icon.isNotEmpty)
-                  (width > 1135 || width < 950)
-                      ? Image.asset(
-                          widget.projectModel.icon,
-                          height: height * 0.05,
-                        )
-                      : Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Image.asset(
-                              widget.projectModel.icon,
-                              height: height * 0.03,
-                            ),
-                            SizedBox(width: width * 0.01),
-                            Text(
-                              widget.projectModel.title,
-                              textAlign: TextAlign.center,
-                              style: montserratStyle(
-                                fontSize: height * 0.015,
-                                letterSpacing: 1.5,
-                                fontWeight: FontWeight.w400,
-                                color: _themeProvider.lightTheme
-                                    ? Colors.black
-                                    : Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                if (widget.projectIconData != null)
-                  Icon(
-                    widget.projectIconData!,
-                    color: kPrimaryColor,
-                    size: height * 0.1,
-                  ),
-                if (width > 1135 || width < 950)
-                  SizedBox(height: height * 0.02),
-                if (width > 1135 || width < 950)
-                  AdaptiveText(
-                    widget.projectModel.title,
-                    textAlign: TextAlign.center,
-                    style: montserratStyle(
-                      fontSize: height * 0.02,
-                      letterSpacing: 1.5,
-                      fontWeight: FontWeight.w400,
-                      color: _themeProvider.lightTheme
-                          ? Colors.black
-                          : Colors.white,
-                    ),
-                  ),
-                SizedBox(height: height * 0.01),
-                AdaptiveText(
-                  widget.projectModel.subTitle,
-                  textAlign: TextAlign.center,
-                  style: montserratStyle(
-                    fontSize: height * 0.015,
-                    letterSpacing: 2.0,
-                    color:
-                        _themeProvider.lightTheme ? Colors.black : Colors.white,
-                    fontWeight: FontWeight.w300,
-                    height: width >= 600 ? 2.0 : 1.2,
+    return SelectionContainer.disabled(
+      child: RepaintBoundary(
+        child: InkWell(
+          onTap: () {
+            if (widget.projectModel.storeImages.isNotEmpty) {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ServiceDetails(
+                    projectModel: widget.projectModel,
                   ),
                 ),
-                SizedBox(height: height * 0.01),
-                widget.bottomWidget ?? Container(),
+              );
+            }
+          },
+          onHover: (isHovering) {
+            if (isHover != isHovering) {
+              setState(() {
+                isHover = isHovering;
+              });
+            }
+          },
+          child: Container(
+            width: widget.cardWidth,
+            height: widget.cardHeight,
+            padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
+            decoration: BoxDecoration(
+              color: lightTheme ? Colors.white : Colors.grey[900],
+              borderRadius: BorderRadius.circular(8.0),
+              border: Border.all(
+                color: isHover
+                    ? kPrimaryColor
+                    : (lightTheme
+                        ? const Color(0xffe5e5e5)
+                        : const Color(0xff333333)),
+                width: isHover ? 2.0 : 1.0,
+              ),
+              boxShadow: isHover
+                  ? [
+                      BoxShadow(
+                        color: kPrimaryColor.withAlpha(60),
+                        blurRadius: 4.0,
+                        offset: const Offset(0.0, 2.0),
+                      )
+                    ]
+                  : null,
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (widget.projectModel.icon.isNotEmpty)
+                      (width > 1135 || width < 950)
+                          ? Image.asset(
+                              widget.projectModel.icon,
+                              height: height * 0.05,
+                            )
+                          : Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Image.asset(
+                                  widget.projectModel.icon,
+                                  height: height * 0.03,
+                                ),
+                                SizedBox(width: width * 0.01),
+                                Text(
+                                  widget.projectModel.title,
+                                  textAlign: TextAlign.center,
+                                  style: montserratStyle(
+                                    fontSize: height * 0.015,
+                                    letterSpacing: 1.5,
+                                    fontWeight: FontWeight.w400,
+                                    color: lightTheme
+                                        ? Colors.black
+                                        : Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                    if (widget.projectIconData != null)
+                      Icon(
+                        widget.projectIconData!,
+                        color: kPrimaryColor,
+                        size: height * 0.1,
+                      ),
+                    if (width > 1135 || width < 950)
+                      SizedBox(height: height * 0.02),
+                    if (width > 1135 || width < 950)
+                      AdaptiveText(
+                        widget.projectModel.title,
+                        textAlign: TextAlign.center,
+                        style: montserratStyle(
+                          fontSize: height * 0.02,
+                          letterSpacing: 1.5,
+                          fontWeight: FontWeight.w400,
+                          color: lightTheme ? Colors.black : Colors.white,
+                        ),
+                      ),
+                    SizedBox(height: height * 0.01),
+                    AdaptiveText(
+                      widget.projectModel.subTitle,
+                      textAlign: TextAlign.center,
+                      style: montserratStyle(
+                        fontSize: height * 0.015,
+                        letterSpacing: 2.0,
+                        color: lightTheme ? Colors.black : Colors.white,
+                        fontWeight: FontWeight.w300,
+                        height: width >= 600 ? 2.0 : 1.2,
+                      ),
+                    ),
+                    SizedBox(height: height * 0.01),
+                    widget.bottomWidget ?? Container(),
+                  ],
+                ),
+                if (widget.projectModel.backgroundImage.isNotEmpty)
+                  AnimatedOpacity(
+                    duration: const Duration(milliseconds: 300),
+                    opacity: width < 760 ? 0.18 : (isHover ? 0.0 : 1.0),
+                    child: FittedBox(
+                      fit: BoxFit.fill,
+                      child: Image.asset(widget.projectModel.backgroundImage),
+                    ),
+                  ),
               ],
             ),
-            AnimatedOpacity(
-              duration: Duration(milliseconds: 400),
-              opacity: width < 760 ? 0.18 : (isHover ? 0.0 : 1.0),
-              child: FittedBox(
-                fit: BoxFit.fill,
-                child: widget.projectModel.backgroundImage.isNotEmpty
-                    ? Image.asset(widget.projectModel.backgroundImage)
-                    : Container(),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
