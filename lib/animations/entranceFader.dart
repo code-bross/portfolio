@@ -25,6 +25,7 @@ class EntranceFaderState extends State<EntranceFader>
   late final Animation<double> _opacityAnimation;
   late final Animation<Offset> _offsetAnimation;
   Timer? _timer;
+  bool _completed = false;
 
   @override
   void initState() {
@@ -33,6 +34,7 @@ class EntranceFaderState extends State<EntranceFader>
       vsync: this,
       duration: widget.duration,
     );
+    _controller.addStatusListener(_onStatusChanged);
     final curved = CurvedAnimation(
       parent: _controller,
       curve: Curves.easeOutCubic,
@@ -54,15 +56,23 @@ class EntranceFaderState extends State<EntranceFader>
     }
   }
 
+  void _onStatusChanged(AnimationStatus status) {
+    if (status == AnimationStatus.completed && !_completed && mounted) {
+      setState(() => _completed = true);
+    }
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    _controller.removeStatusListener(_onStatusChanged);
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_completed) return widget.child;
     return FadeTransition(
       opacity: _opacityAnimation,
       child: AnimatedBuilder(

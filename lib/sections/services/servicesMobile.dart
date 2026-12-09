@@ -19,34 +19,36 @@ class ServiceMobile extends StatelessWidget {
           CustomSectionHeading(text: "\nWhat I Do"),
           CustomSectionSubHeading(
               text: "Android Native, Cross platform via Flutter, CI/CD\n\n"),
-          CarouselSlider.builder(
-            itemCount: serviceSections.length,
-            itemBuilder: (BuildContext context, int itemIndex, int i) =>
-                Padding(
-              padding: const EdgeInsets.symmetric(vertical: 10.0),
-              child: ServiceCard(
-                cardWidth: width < 650 ? width * 0.8 : width * 0.5,
-                cardHeight: width < 650 ? height * 0.37 : height * 0.4,
-                serviceIcon: serviceSections[i].icon,
-                serviceTitle: serviceSections[i].title,
-                serviceDescription: serviceSections[i].description,
-                serviceLink: serviceSections[i].link,
-                cardBack: ServiceCardBackWidget(
-                  serviceSectionModel: serviceSections[i],
-                  themeProvider: _themeProvider,
-                  height: height,
-                  width: width,
+          RepaintBoundary(
+            child: CarouselSlider.builder(
+              itemCount: serviceSections.length,
+              itemBuilder: (BuildContext context, int itemIndex, int i) =>
+                  Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10.0),
+                child: ServiceCard(
+                  cardWidth: width < 650 ? width * 0.8 : width * 0.5,
+                  cardHeight: width < 650 ? height * 0.37 : height * 0.4,
+                  serviceIcon: serviceSections[i].icon,
+                  serviceTitle: serviceSections[i].title,
+                  serviceDescription: serviceSections[i].description,
+                  serviceLink: serviceSections[i].link,
+                  cardBack: ServiceCardBackWidget(
+                    serviceSectionModel: serviceSections[i],
+                    themeProvider: _themeProvider,
+                    height: height,
+                    width: width,
+                  ),
                 ),
               ),
+              options: CarouselOptions(
+                  height: width < 450 ? height * 0.4 : height * 0.4,
+                  autoPlay: true,
+                  autoPlayInterval: Duration(seconds: 5),
+                  enlargeCenterPage: true,
+                  autoPlayCurve: Curves.fastOutSlowIn,
+                  autoPlayAnimationDuration: Duration(milliseconds: 800),
+                  enableInfiniteScroll: false),
             ),
-            options: CarouselOptions(
-                height: width < 450 ? height * 0.4 : height * 0.4,
-                autoPlay: true,
-                autoPlayInterval: Duration(seconds: 5),
-                enlargeCenterPage: true,
-                autoPlayCurve: Curves.fastOutSlowIn,
-                autoPlayAnimationDuration: Duration(milliseconds: 800),
-                enableInfiniteScroll: false),
           )
         ],
       ),

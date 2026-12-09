@@ -17,6 +17,7 @@ class _AnimatorState extends State<Animator>
   Timer? _timer;
   late final AnimationController _animationController;
   late final Animation<double> _animation;
+  bool _completed = false;
 
   @override
   void initState() {
@@ -25,6 +26,7 @@ class _AnimatorState extends State<Animator>
       duration: const Duration(milliseconds: 350),
       vsync: this,
     );
+    _animationController.addStatusListener(_onStatusChanged);
     _animation = CurvedAnimation(
       parent: _animationController,
       curve: Curves.easeOutCubic,
@@ -40,15 +42,23 @@ class _AnimatorState extends State<Animator>
     }
   }
 
+  void _onStatusChanged(AnimationStatus status) {
+    if (status == AnimationStatus.completed && !_completed && mounted) {
+      setState(() => _completed = true);
+    }
+  }
+
   @override
   void dispose() {
     _timer?.cancel();
+    _animationController.removeStatusListener(_onStatusChanged);
     _animationController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_completed) return widget.child;
     return FadeTransition(
       opacity: _animation,
       child: AnimatedBuilder(
