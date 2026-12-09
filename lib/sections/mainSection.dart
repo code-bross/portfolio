@@ -1,5 +1,5 @@
-import 'package:flutter/rendering.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:provider/provider.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:flutter/material.dart';
@@ -13,7 +13,6 @@ import 'package:folio/sections/portfolio/portfolio.dart';
 import 'package:folio/sections/services/services.dart';
 import 'package:folio/widget/arrowOnTop.dart';
 import 'package:folio/widget/footer.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class MainPage extends StatefulWidget {
   @override
@@ -35,10 +34,7 @@ extension GlobalKeyExtension on GlobalKey {
 
 
 class _MainPageState extends State<MainPage> {
-  ThemeProvider _themeProviders = ThemeProvider();
-  bool isPressed = false;
-  bool _isScrollingDown = false;
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   final List<String> _sectionsName = [
     "HOME",
@@ -77,8 +73,8 @@ class _MainPageState extends State<MainPage> {
     Scrollable.ensureVisible(
       targetContext,
       alignment: alignment,
-      duration: Duration(seconds: 1),
-      curve: Curves.easeInOut,
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeOutCubic,
     );
   }
 
@@ -102,32 +98,8 @@ class _MainPageState extends State<MainPage> {
   }
 
   @override
-  void initState() {
-    _scrollController = _themeProviders.scrollController;
-    _scrollController.addListener(() {
-      if (_scrollController.position.userScrollDirection ==
-          ScrollDirection.reverse) {
-        if (!_isScrollingDown) {
-          _isScrollingDown = true;
-          setState(() {});
-        }
-      }
-
-      if (_scrollController.position.userScrollDirection ==
-          ScrollDirection.forward) {
-        if (_isScrollingDown) {
-          _isScrollingDown = false;
-          setState(() {});
-        }
-      }
-    });
-    super.initState();
-  }
-
-  @override
   void dispose() {
     _scrollController.dispose();
-    _scrollController.removeListener(() {});
     super.dispose();
   }
 
@@ -154,24 +126,20 @@ class _MainPageState extends State<MainPage> {
       drawer: MediaQuery.of(context).size.width < 1100
           ? _appBarMobile(_themeProv)
           : null,
-      body: Stack(
-        children: [
-          SectionsBody(
-            scrollController: _scrollController,
-            sectionsLength: _sectionsName.length + 1,
-            sectionWidget: sectionWidget,
-          ),
-          _isScrollingDown
-              ? Positioned(
-                  bottom: 90,
-                  right: 0,
-                  child: EntranceFader(
-                      offset: Offset(0, 20),
-                      child: ArrowOnTop(
-                        onPressed: () => _scroll(0),
-                      )))
-              : Container()
-        ],
+      body: SelectionArea(
+        child: Stack(
+          children: [
+            SectionsBody(
+              scrollController: _scrollController,
+              sectionsLength: _sectionsName.length + 1,
+              sectionWidget: sectionWidget,
+            ),
+            ScrollToTop(
+              scrollController: _scrollController,
+              onPressed: () => _scroll(0),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -230,15 +198,15 @@ PreferredSizeWidget _appBarTabDesktop(BuildContext context, ThemeProvider themeP
     backgroundColor: themeProvider.lightTheme ? Colors.white : Colors.black,
     title: size.width < 780
         ? EntranceFader(
-            duration: const Duration(milliseconds: 250),
+            duration: const Duration(milliseconds: 200),
             offset: const Offset(0, -10),
-            delay: const Duration(seconds: 3),
+            delay: const Duration(milliseconds: 100),
             child: NavBarLogo(height: 20.0),
           )
         : EntranceFader(
             offset: const Offset(0, -10),
-            duration: const Duration(milliseconds: 250),
-            delay: const Duration(milliseconds: 100),
+            duration: const Duration(milliseconds: 200),
+            delay: const Duration(milliseconds: 50),
             child: NavBarLogo(
               height: 28,
             ),
@@ -249,7 +217,7 @@ PreferredSizeWidget _appBarTabDesktop(BuildContext context, ThemeProvider themeP
       EntranceFader(
         offset: const Offset(0, -10),
         delay: const Duration(milliseconds: 100),
-        duration: const Duration(milliseconds: 250),
+        duration: const Duration(milliseconds: 200),
         child: Container(
           height: 60.0,
           width: 120.0,
@@ -265,7 +233,7 @@ PreferredSizeWidget _appBarTabDesktop(BuildContext context, ThemeProvider themeP
             },
             child: Text(
               "RESUME",
-              style: GoogleFonts.montserrat(
+              style: montserratStyle(
                 color: themeProvider.lightTheme ? Colors.black : Colors.white,
                 fontWeight: FontWeight.w300,
               ),
@@ -345,7 +313,7 @@ PreferredSizeWidget _appBarTabDesktop(BuildContext context, ThemeProvider themeP
                     ),
                     title: Text(
                       "RESUME",
-                      style: GoogleFonts.montserrat(
+                      style: montserratStyle(
                         fontWeight: FontWeight.w300,
                         color: theme.lightTheme ? Colors.black : Colors.white,
                       ),

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/aboutMeMetaData.dart';
 import 'package:folio/widget/adaptiveText.dart';
 import 'package:folio/widget/communityIconBtn.dart';
 import 'package:folio/widget/customBtn.dart';
 import 'package:folio/widget/customTextHeading.dart';
 import 'package:folio/widget/toolsTechWidget.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import 'package:universal_html/html.dart' as html;
@@ -48,7 +48,7 @@ class AboutDesktop extends StatelessWidget {
                     children: [
                       AdaptiveText(
                         "Who am I?",
-                        style: GoogleFonts.montserrat(
+                        style: montserratStyle(
                             color: kPrimaryColor, fontSize: height * 0.025),
                       ),
                       SizedBox(
@@ -56,7 +56,7 @@ class AboutDesktop extends StatelessWidget {
                       ),
                       AdaptiveText(
                         host.aboutMeTitle,
-                        style: GoogleFonts.montserrat(
+                        style: montserratStyle(
                           fontSize: height * 0.035,
                           fontWeight: FontWeight.w400,
                           color: _themeProvider.lightTheme
@@ -69,7 +69,7 @@ class AboutDesktop extends StatelessWidget {
                       ),
                       AdaptiveText(
                         host.aboutMeDescription,
-                        style: GoogleFonts.montserrat(
+                        style: montserratStyle(
                           fontSize: height * 0.02,
                           color: Colors.grey[500],
                           height: 2.0,
@@ -91,7 +91,7 @@ class AboutDesktop extends StatelessWidget {
                       ),
                       AdaptiveText(
                         "Technologies I have worked with:",
-                        style: GoogleFonts.montserrat(
+                        style: montserratStyle(
                             color: kPrimaryColor, fontSize: height * 0.018),
                       ),
                       Row(

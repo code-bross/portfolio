@@ -7,9 +7,9 @@ import 'package:universal_html/html.dart' as html;
 
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/aboutMeMetaData.dart';
 import 'package:folio/widget/toolsTechWidget.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AboutMobile extends StatelessWidget {
 
@@ -39,7 +39,7 @@ class AboutMobile extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               "Who am I?",
-              style: GoogleFonts.montserrat(
+              style: montserratStyle(
                 color: kPrimaryColor,
                 fontSize: height * 0.025,
               ),
@@ -50,7 +50,7 @@ class AboutMobile extends StatelessWidget {
           ),
           Text(
             host.aboutMeTitle,
-            style: GoogleFonts.montserrat(
+            style: montserratStyle(
               fontSize: height * 0.022,
               fontWeight: FontWeight.w400,
               color: _themeProvider.lightTheme ? Colors.black : Colors.white,
@@ -61,7 +61,7 @@ class AboutMobile extends StatelessWidget {
           ),
           Text(
             host.aboutMeDescription,
-            style: GoogleFonts.montserrat(
+            style: montserratStyle(
               fontSize: height * 0.018,
               color: Colors.grey[500],
               height: 1.5,
@@ -84,7 +84,7 @@ class AboutMobile extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               "Technologies I have worked with:",
-              style: GoogleFonts.montserrat(
+              style: montserratStyle(
                   color: kPrimaryColor, fontSize: height * 0.015),
             ),
           ),

@@ -21,6 +21,23 @@ variant used by Contacts is unchanged.
 Navigation uses the drawer below 1100 logical pixels to leave enough room for the
 brand. The logo scales down as a single line inside the available toolbar space.
 
+### Web performance
+
+Use a release build when assessing browser performance; `flutter run` defaults
+to debug mode. The web entry point uses Flutter's asynchronous bootstrap and
+removes the loading indicator after the first Flutter frame.
+
+Scroll direction updates are isolated to the back-to-top control instead of
+rebuilding the page sections. The introduction's typewriter plays
+once, with a static greeting image instead of an indefinitely animated GIF.
+Social icons use the bundled Font Awesome glyphs rather than external images.
+
+Project cards use WebP previews under `assets/projects/previews/`, capped at
+1024 pixels. Full project screenshots remain unchanged on detail pages.
+Unused HTML/PDF rendering packages were removed because their transitive font
+assets and web plugins added startup work despite not being used by the app.
+`test/performance_test.dart` guards preview budgets and isolated scroll updates.
+
 ## Architecture
 The portfolio application follows a modular architecture, leveraging Flutter's widget-based structure. Here's a high-level overview of the core components:
 

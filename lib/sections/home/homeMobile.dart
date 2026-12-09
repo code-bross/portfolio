@@ -2,8 +2,8 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/socialMediaIcon.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class HomeMobile extends StatefulWidget {
@@ -26,9 +26,11 @@ class _HomeMobileState extends State<HomeMobile> {
           Positioned(
             bottom: 0.0,
             right: -width * 0.25,
-            child: Opacity(
-              opacity: 0.9,
-              child: Image.asset('assets/sakun_2.png', height: height * 0.65),
+            child: Image.asset(
+              'assets/sakun_2.png',
+              height: height * 0.65,
+              opacity: const AlwaysStoppedAnimation(0.9),
+              gaplessPlayback: true,
             ),
           ),
           Container(
@@ -48,7 +50,7 @@ class _HomeMobileState extends State<HomeMobile> {
                   children: [
                     Text(
                       "HEY THERE! ",
-                      style: GoogleFonts.montserrat(
+                      style: montserratStyle(
                           fontSize: height * 0.025,
                           color: _themeProvider.lightTheme
                               ? Colors.black
@@ -56,8 +58,9 @@ class _HomeMobileState extends State<HomeMobile> {
                           fontWeight: FontWeight.w200),
                     ),
                     Image.asset(
-                      "assets/hi.gif",
+                      "assets/hi.webp",
                       height: height * 0.03,
+                      gaplessPlayback: true,
                     ),
                   ],
                 ),
@@ -66,7 +69,7 @@ class _HomeMobileState extends State<HomeMobile> {
                 ),
                 Text(
                   "Z3r0ad",
-                  style: GoogleFonts.montserrat(
+                  style: montserratStyle(
                       fontSize: height * 0.055,
                       color: _themeProvider.lightTheme
                           ? Colors.black
@@ -76,37 +79,39 @@ class _HomeMobileState extends State<HomeMobile> {
                 ),
                 Text(
                   "강영길",
-                  style: GoogleFonts.montserrat(
+                  style: montserratStyle(
                       color: _themeProvider.lightTheme
                           ? Colors.black
                           : Colors.white,
                       fontSize: height * 0.055,
                       fontWeight: FontWeight.w500),
                 ),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.play_arrow_rounded,
-                      color: kPrimaryColor,
-                    ),
-                    Expanded(
-                      child: AnimatedTextKit(
-                          isRepeatingAnimation: true,
-                          pause: Duration(milliseconds: 200),
-                          animatedTexts: host.positions
-                              .map((e) => TypewriterAnimatedText(
-                                    e,
-                                    textStyle: GoogleFonts.montserrat(
-                                      fontSize: height * 0.03,
-                                      fontWeight: FontWeight.w200,
-                                      color: _themeProvider.lightTheme
-                                          ? Colors.black
-                                          : Colors.white,
-                                    ),
-                                  ))
-                              .toList()),
-                    ),
-                  ],
+                RepaintBoundary(
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.play_arrow_rounded,
+                        color: kPrimaryColor,
+                      ),
+                      Expanded(
+                        child: AnimatedTextKit(
+                            isRepeatingAnimation: false,
+                            pause: const Duration(milliseconds: 200),
+                            animatedTexts: host.positions
+                                .map((e) => TypewriterAnimatedText(
+                                      e,
+                                      textStyle: montserratStyle(
+                                        fontSize: height * 0.03,
+                                        fontWeight: FontWeight.w200,
+                                        color: _themeProvider.lightTheme
+                                            ? Colors.black
+                                            : Colors.white,
+                                      ),
+                                    ))
+                                .toList()),
+                      ),
+                    ],
+                  ),
                 ),
                 SizedBox(
                   height: height * 0.035,

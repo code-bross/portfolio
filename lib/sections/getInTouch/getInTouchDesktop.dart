@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:folio/animations/bottomAnimation.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/adaptiveText.dart';
 import 'package:folio/widget/customBtn.dart';
 import 'package:folio/widget/footer.dart';
 import 'package:folio/widget/socialMediaIcon.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:mailto/mailto.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -113,7 +113,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                       TyperAnimatedTextKit(
                           isRepeatingAnimation: true,
                           speed: Duration(milliseconds: 50),
-                          textStyle: GoogleFonts.montserrat(
+                          textStyle: montserratStyle(
                             fontSize: 32.0,
                             fontWeight: FontWeight.w200,
                             color: _themeProvider.lightTheme
@@ -138,7 +138,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                           children: [
                             AdaptiveText(
                               "Project Type",
-                              style: GoogleFonts.montserrat(
+                              style: montserratStyle(
                                 color: _themeProvider.lightTheme
                                     ? Colors.black
                                     : Colors.white,
@@ -168,7 +168,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                                           value: type,
                                           child: Text(
                                             type,
-                                            style: GoogleFonts.montserrat(
+                                            style: montserratStyle(
                                               color: Colors.black,
                                               fontSize: 16.0,
                                             ),
@@ -190,7 +190,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                           children: [
                             AdaptiveText(
                               "Database/backend",
-                              style: GoogleFonts.montserrat(
+                              style: montserratStyle(
                                 color: _themeProvider.lightTheme
                                     ? Colors.black
                                     : Colors.white,
@@ -220,7 +220,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                                           value: type,
                                           child: Text(
                                             type,
-                                            style: GoogleFonts.montserrat(
+                                            style: montserratStyle(
                                               color: Colors.black,
                                               fontSize: 16.0,
                                             ),
@@ -242,7 +242,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                           children: [
                             AdaptiveText(
                               "Estimated Budget",
-                              style: GoogleFonts.montserrat(
+                              style: montserratStyle(
                                 color: _themeProvider.lightTheme
                                     ? Colors.black
                                     : Colors.white,
@@ -272,7 +272,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                                           value: type,
                                           child: Text(
                                             type,
-                                            style: GoogleFonts.montserrat(
+                                            style: montserratStyle(
                                               color: Colors.black,
                                               fontSize: 16.0,
                                             ),
@@ -319,7 +319,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                           children: [
                             AdaptiveText(
                               "Project Duration",
-                              style: GoogleFonts.montserrat(
+                              style: montserratStyle(
                                 color: _themeProvider.lightTheme
                                     ? Colors.black
                                     : Colors.white,
@@ -349,7 +349,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                                           value: type,
                                           child: Text(
                                             type,
-                                            style: GoogleFonts.montserrat(
+                                            style: montserratStyle(
                                               color: Colors.black,
                                               fontSize: 16.0,
                                             ),
@@ -378,7 +378,7 @@ class _GetInTouchDesktopState extends State<GetInTouchDesktop> {
                           children: [
                             AdaptiveText(
                               "Message:",
-                              style: GoogleFonts.montserrat(
+                              style: montserratStyle(
                                 color: _themeProvider.lightTheme
                                     ? Colors.black
                                     : Colors.white,

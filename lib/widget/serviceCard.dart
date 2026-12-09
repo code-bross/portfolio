@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -53,7 +53,8 @@ class _ServiceCardState extends State<ServiceCard> {
         });
         cardKey.currentState?.toggleCard();
       },
-      child: FlipCard(
+      child: RepaintBoundary(
+        child: FlipCard(
         flipOnTouch: kIsWeb ? false : true,
         key: cardKey,
         back: Container(
@@ -124,6 +125,7 @@ class _ServiceCardState extends State<ServiceCard> {
               Image.asset(
                 widget.serviceIcon,
                 height: height * 0.125,
+                gaplessPlayback: true,
               ),
               SizedBox(
                 height: height * 0.02,
@@ -132,7 +134,7 @@ class _ServiceCardState extends State<ServiceCard> {
                 Text(
                   widget.serviceTitle!,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.montserrat(
+                  style: montserratStyle(
                     fontSize: height * 0.022,
                     letterSpacing: 2.0,
                     fontWeight: FontWeight.w500,
@@ -149,7 +151,7 @@ class _ServiceCardState extends State<ServiceCard> {
                   child: Text(
                     widget.serviceDescription!,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.montserrat(
+                    style: montserratStyle(
                       color: _themeProvider.lightTheme
                           ? Colors.black
                           : Colors.white,
@@ -163,6 +165,7 @@ class _ServiceCardState extends State<ServiceCard> {
             ],
           ),
         ),
+      ),
       ),
     );
   }
