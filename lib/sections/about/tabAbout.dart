@@ -23,8 +23,9 @@ class AboutTab extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: width * 0.05,
+        vertical: 32,
       ),
-      color: _themeProvider.lightTheme ? Colors.white : Colors.black,
+      color: AppPalette.of(_themeProvider.lightTheme).background,
       child: Column(
         children: [
           CustomSectionHeading(text: "\nAbout Me"),
@@ -87,13 +88,19 @@ class AboutTab extends StatelessWidget {
                   color: kPrimaryColor, fontSize: height * 0.018),
             ),
           ),
-          Row(
-            children: [
-              for (int i = 0; i < kTools.length; i++)
-                ToolTechWidget(
-                  techName: kTools[i],
-                ),
-            ],
+          const SizedBox(height: 12),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (int i = 0; i < kTools.length; i++)
+                  ToolTechWidget(
+                    techName: kTools[i],
+                  ),
+              ],
+            ),
           ),
           SizedBox(
             height: height * 0.02,

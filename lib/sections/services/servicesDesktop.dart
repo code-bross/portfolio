@@ -22,75 +22,61 @@ class _ServiceDesktopState extends State<ServiceDesktop> {
   @override
   Widget build(BuildContext context) {
     final _themeProvider = Provider.of<ThemeProvider>(context);
-    double height = MediaQuery.of(context).size.height;
-    double width = MediaQuery.of(context).size.width;
+    final palette = AppPalette.of(_themeProvider.lightTheme);
+    final size = MediaQuery.of(context).size;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: width * 0.02),
-      child: Column(
-        children: [
-          CustomSectionHeading(text: "\nWhat I Do"),
-          CustomSectionSubHeading(
-              text: "Android Native, Cross platform via Flutter, CI/CD :)\n\n"),
-          Column(
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: List.generate(
-                  3,
-                  (index) => Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                    child: WidgetAnimator(
-                      child: ServiceCard(
-                        cardWidth: width < 1200 ? width * 0.25 : width * 0.22,
-                        cardHeight: width < 1200 ? height * 0.4 : height * 0.45,
-                        serviceIcon: serviceSections[index].icon,
-                        serviceTitle: serviceSections[index].title,
-                        serviceDescription: serviceSections[index].link,
-                        serviceLink: serviceSections[index].link,
-                        cardBack: ServiceCardBackWidget(
-                            serviceSectionModel: serviceSections[index],
-                            themeProvider: _themeProvider,
-                            height: height,
-                            width: width),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: height * 0.04,
-              ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
+      width: double.infinity,
+      color: palette.background,
+      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 72),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final width = constraints.maxWidth;
+              final columns = width >= 960 ? 3 : 2;
+              const gap = 24.0;
+              final cardWidth = (width - gap * (columns - 1)) / columns;
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (int index = 3; index < serviceSections.length; index++)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                      child: WidgetAnimator(
-                        child: ServiceCard(
-                          cardWidth: width < 1200 ? width * 0.25 : width * 0.22,
-                          cardHeight:
-                              width < 1200 ? height * 0.37 : height * 0.4,
-                          serviceIcon: serviceSections[index].icon,
-                          serviceTitle: serviceSections[index].title,
-                          serviceDescription:
-                              serviceSections[index].description,
-                          serviceLink: serviceSections[index].link,
-                          cardBack: ServiceCardBackWidget(
-                            serviceSectionModel: serviceSections[index],
-                            themeProvider: _themeProvider,
-                            height: height,
-                            width: width,
+                  const SectionHeader(
+                    eyebrow: "EXPERTISE",
+                    title: "What I Do",
+                    subtitle:
+                        "Android Native, Cross-platform via Flutter, and CI/CD automation.",
+                  ),
+                  const SizedBox(height: 36),
+                  Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (final section in serviceSections)
+                        WidgetAnimator(
+                          child: ServiceCard(
+                            cardWidth: cardWidth,
+                            cardHeight: 300,
+                            serviceIcon: section.icon,
+                            serviceTitle: section.title,
+                            serviceDescription: section.description,
+                            serviceLink: section.link,
+                            cardBack: ServiceCardBackWidget(
+                              serviceSectionModel: section,
+                              themeProvider: _themeProvider,
+                              height: size.height,
+                              width: size.width,
+                            ),
                           ),
                         ),
-                      ),
-                    ),
+                    ],
+                  ),
                 ],
-              ),
-            ],
-          )
-        ],
+              );
+            },
+          ),
+        ),
       ),
     );
   }
@@ -113,81 +99,98 @@ class ServiceCardBackWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = AppPalette.of(_themeProvider.lightTheme);
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        AdaptiveText(
-          serviceSectionModel.description,
-          style: montserratStyle(
-            color: _themeProvider.lightTheme ? Colors.black : Colors.white,
-            fontSize: height * 0.015,
-            letterSpacing: 2.0,
-            fontWeight: FontWeight.w400,
-            height: width < 900 ? 1.5 : 1.8,
-          ),
-        ),
-        const SizedBox(height: 10.0),
-        Container(
-          width: 250.0,
-          height: 0.5,
-          color:
-              _themeProvider.lightTheme ? Colors.grey[400] : Colors.grey[100],
-        ),
-        const SizedBox(height: 10.0),
-        SizedBox(
-          height: 40.0,
-          width: 150.0,
-          child: MaterialButton(
-            color: kPrimaryColor,
-            onPressed: () => showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                      backgroundColor: _themeProvider.lightTheme
-                          ? Colors.white
-                          : Colors.grey[900],
-                      title: AdaptiveText(
-                        "Hire Me!",
-                        style: TextStyle(
-                            fontSize: 32.0,
-                            color: _themeProvider.lightTheme
-                                ? Colors.black
-                                : Colors.white),
-                      ),
-                      actions: [
-                        TextButton(
-                            onPressed: () => Navigator.pop(context),
-                            child: Text("Back"))
-                      ],
-                      content: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CustomFilledBtn(
-                            height: 40.0,
-                            onPressed: () =>
-                                launchURL(context, host.linkedInUrl),
-                            btnColor: Color(0xFF0E76A8),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                FaIcon(FontAwesomeIcons.linkedin),
-                                const SizedBox(width: 8.0),
-                                Text("LinkedIn"),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
-                    )),
-            child: Text(
-              "HIRE ME!",
-              style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16.0),
+        Expanded(
+          child: Center(
+            child: SingleChildScrollView(
+              child: AdaptiveText(
+                serviceSectionModel.description,
+                textAlign: TextAlign.center,
+                style: montserratStyle(
+                  color: palette.secondary,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w400,
+                  height: 1.6,
+                ),
+              ),
             ),
           ),
-        )
+        ),
+        const SizedBox(height: 14.0),
+        Divider(color: palette.border, height: 1),
+        const SizedBox(height: 14.0),
+        SizedBox(
+          height: 40.0,
+          child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: kPrimaryColor,
+                foregroundColor: Colors.white,
+                elevation: 0,
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              onPressed: () => showDialog(
+                context: context,
+                builder: (context) => AlertDialog(
+                  backgroundColor: palette.surface,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    side: BorderSide(color: palette.border),
+                  ),
+                  title: AdaptiveText(
+                    "Hire Me!",
+                    style: montserratStyle(
+                      fontSize: 24.0,
+                      fontWeight: FontWeight.w700,
+                      color: palette.foreground,
+                    ),
+                  ),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: Text(
+                        "Close",
+                        style: TextStyle(color: palette.secondary),
+                      ),
+                    ),
+                  ],
+                  content: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CustomFilledBtn(
+                        height: 44.0,
+                        onPressed: () => launchURL(context, host.linkedInUrl),
+                        btnColor: const Color(0xFF0E76A8),
+                        child: const Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            FaIcon(FontAwesomeIcons.linkedin, size: 18),
+                            SizedBox(width: 8.0),
+                            Text("LinkedIn"),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              child: Text(
+                "HIRE ME",
+                style: montserratStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13.0,
+                  letterSpacing: 1.0,
+                ),
+              ),
+            ),
+          ),
       ],
     );
   }

@@ -1,7 +1,7 @@
-import 'package:folio/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:provider/provider.dart';
 
 class ScrollToTop extends StatefulWidget {
@@ -57,8 +57,8 @@ class _ScrollToTopState extends State<ScrollToTop> {
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      bottom: 90,
-      right: 0,
+      bottom: 28,
+      right: 28,
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 200),
         child: _visible
@@ -80,56 +80,37 @@ class ArrowOnTop extends StatefulWidget {
 
 class _ArrowOnTopState extends State<ArrowOnTop> {
   bool isHover = false;
+
   @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
-    return Padding(
-      padding: EdgeInsets.only(top: MediaQuery.of(context).size.height * 0.025),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.end,
-        children: [
-          InkWell(
-            onTap: widget.onPressed,
-            onHover: (isHovering) {
-              if (isHovering) {
-                setState(() {
-                  isHover = true;
-                });
-              } else {
-                setState(() {
-                  isHover = false;
-                });
-              }
-            },
-            child: Container(
-              decoration: BoxDecoration(
-                color: _themeProvider.lightTheme
-                    ? Colors.grey[200]
-                    : Colors.grey[900],
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(8.0),
-                  bottomLeft: Radius.circular(8.0),
-                ),
-                boxShadow: isHover
-                    ? [
-                        BoxShadow(
-                          color: _themeProvider.lightTheme
-                              ? Colors.black12
-                              : kPrimaryColor.withAlpha(200),
-                          blurRadius: 12.0,
-                          offset: Offset(2.0, 3.0),
-                        ),
-                      ]
-                    : [],
-              ),
-              child: Icon(
-                Icons.arrow_drop_up_outlined,
-                color: kPrimaryColor,
-                size: MediaQuery.of(context).size.height * 0.05,
-              ),
-            ),
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
+
+    return Material(
+      color: isHover ? palette.accent : palette.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(
+          color: isHover ? palette.accent : palette.border,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: widget.onPressed,
+        onHover: (isHovering) {
+          if (isHover != isHovering) {
+            setState(() => isHover = isHovering);
+          }
+        },
+        child: SizedBox(
+          width: 46,
+          height: 46,
+          child: Icon(
+            Icons.keyboard_arrow_up_rounded,
+            color: isHover ? Colors.white : palette.foreground,
+            size: 26,
           ),
-        ],
+        ),
       ),
     );
   }

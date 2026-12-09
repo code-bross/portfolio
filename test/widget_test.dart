@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/sections/mainSection.dart';
 import 'package:folio/sections/navBar/navBarLogo.dart';
 import 'package:folio/sections/portfolio/portfolio.dart';
 import 'package:folio/sections/serviceDetails/serviceDetails.dart';
@@ -174,4 +175,52 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     expect(tester.takeException(), isNull);
   });
+
+  for (final lightTheme in [false, true]) {
+    testWidgets('Desktop web layout renders without overflow ($lightTheme)',
+        (tester) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(1440, 900);
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final themeProvider = ThemeProvider()..lightTheme = lightTheme;
+      await tester.pumpWidget(
+        ChangeNotifierProvider<ThemeProvider>.value(
+          value: themeProvider,
+          child: MaterialApp(home: MainPage()),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.text('HOME'), findsOneWidget);
+      expect(find.text('RESUME'), findsOneWidget);
+      expect(find.text(host.name), findsWidgets);
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('개발자 소개'),
+        500,
+        scrollable: scrollable,
+      );
+      await tester.scrollUntilVisible(
+        find.text('What I Do'),
+        500,
+        scrollable: scrollable,
+      );
+      await tester.scrollUntilVisible(
+        find.text('주요 프로젝트'),
+        500,
+        scrollable: scrollable,
+      );
+      await tester.scrollUntilVisible(
+        find.text('Contacts'),
+        500,
+        scrollable: scrollable,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 }

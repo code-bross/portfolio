@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/projectCard.dart';
 import 'package:provider/provider.dart';
 
@@ -10,9 +11,7 @@ class ProjectShowcase extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lightTheme = context.watch<ThemeProvider>().lightTheme;
-    final foreground = lightTheme ? const Color(0xff171717) : Colors.white;
-    final secondary =
-        lightTheme ? const Color(0xff525252) : const Color(0xffbdbdbd);
+    final palette = AppPalette.of(lightTheme);
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -20,7 +19,7 @@ class ProjectShowcase extends StatelessWidget {
         return Padding(
           padding: EdgeInsets.symmetric(
             horizontal: horizontalPadding,
-            vertical: 64,
+            vertical: 72,
           ),
           child: Center(
             child: ConstrainedBox(
@@ -37,10 +36,8 @@ class ProjectShowcase extends StatelessWidget {
                     children: [
                       Text(
                         "SELECTED WORK",
-                        style: TextStyle(
-                          color: lightTheme
-                              ? kPrimaryColor
-                              : const Color(0xffff9a8f),
+                        style: montserratStyle(
+                          color: palette.accent,
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 2,
@@ -49,23 +46,24 @@ class ProjectShowcase extends StatelessWidget {
                       const SizedBox(height: 12),
                       Text(
                         "주요 프로젝트",
-                        style: TextStyle(
-                          color: foreground,
-                          fontSize: width < 600 ? 32 : 40,
+                        style: montserratStyle(
+                          color: palette.foreground,
+                          fontSize: width < 600 ? 30 : 40,
                           fontWeight: FontWeight.w700,
+                          letterSpacing: -0.8,
                           height: 1.25,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 14),
                       Text(
                         "개발과 운영에 참여한 모바일 서비스를 소개합니다.",
-                        style: TextStyle(
-                          color: secondary,
+                        style: montserratStyle(
+                          color: palette.secondary,
                           fontSize: 16,
-                          height: 1.7,
+                          height: 1.65,
                         ),
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 36),
                       Wrap(
                         spacing: gap,
                         runSpacing: gap,
@@ -77,19 +75,20 @@ class ProjectShowcase extends StatelessWidget {
                             ),
                         ],
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 36),
                       OutlinedButton.icon(
                         onPressed: () => launchURL(context, host.githubUrl),
                         icon: const Icon(Icons.open_in_new, size: 18),
                         label: const Text("GitHub에서 더 보기"),
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: foreground,
-                          side: BorderSide(color: secondary),
+                          foregroundColor: palette.foreground,
+                          backgroundColor: palette.surface,
+                          side: BorderSide(color: palette.border),
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
+                            horizontal: 22,
                             vertical: 18,
                           ),
-                          textStyle: const TextStyle(
+                          textStyle: montserratStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,
                           ),

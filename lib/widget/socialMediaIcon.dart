@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:provider/provider.dart';
-import 'package:url_launcher/url_launcher.dart'; // URL을 열기 위한 패키지
+import 'package:url_launcher/url_launcher.dart';
 
-class SocialMediaIconBtn extends StatelessWidget {
+class SocialMediaIconBtn extends StatefulWidget {
   final FaIconData icon;
-  final String socialLink; // 소셜 링크
-  final double height; // 아이콘 크기
-  final double horizontalPadding; // 아이콘 간의 간격
+  final String socialLink;
+  final double height;
+  final double horizontalPadding;
 
   SocialMediaIconBtn({
     required this.icon,
@@ -19,26 +19,50 @@ class SocialMediaIconBtn extends StatelessWidget {
   });
 
   @override
+  State<SocialMediaIconBtn> createState() => _SocialMediaIconBtnState();
+}
+
+class _SocialMediaIconBtnState extends State<SocialMediaIconBtn> {
+  bool _hovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
+    final iconSize = widget.height.clamp(16.0, 22.0);
 
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-      child: IconButton(
-        icon: FaIcon(
-          icon,
-          size: height,
-          color: _themeProvider.lightTheme
-              ? Colors.black
-              : Colors.white, // 테마에 맞는 색상 설정
+      padding: EdgeInsets.symmetric(horizontal: widget.horizontalPadding),
+      child: Material(
+        color: _hovered ? palette.accentSoft : palette.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(
+            color: _hovered ? palette.accent : palette.border,
+          ),
         ),
-        onPressed: () => _launchURL(socialLink), // URL 열기 함수
-        hoverColor: kPrimaryColor, // 마우스를 올렸을 때의 색상
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: () => _launchURL(widget.socialLink),
+          onHover: (value) {
+            if (_hovered != value) setState(() => _hovered = value);
+          },
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Center(
+              child: FaIcon(
+                widget.icon,
+                size: iconSize,
+                color: _hovered ? palette.accent : palette.foreground,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  // URL을 열기 위한 메서드
   void _launchURL(String url) async {
     if (await canLaunch(url)) {
       await launch(url);

@@ -52,10 +52,7 @@ class _ProjectCardState extends State<ProjectCard> {
 
   Widget _buildShowcase(bool lightTheme) {
     final project = widget.projectModel;
-    final foreground = lightTheme ? const Color(0xff171717) : Colors.white;
-    final secondary =
-        lightTheme ? const Color(0xff525252) : const Color(0xffbdbdbd);
-    final accent = lightTheme ? kPrimaryColor : const Color(0xffff9a8f);
+    final palette = AppPalette.of(lightTheme);
     final hasDetails = project.storeImages.isNotEmpty;
     final borderRadius = BorderRadius.circular(20);
 
@@ -63,109 +60,108 @@ class _ProjectCardState extends State<ProjectCard> {
       child: RepaintBoundary(
         child: SizedBox(
           width: widget.cardWidth,
-        child: Material(
-          color: lightTheme ? Colors.white : const Color(0xff171717),
-          shape: RoundedRectangleBorder(
-            borderRadius: borderRadius,
-            side: BorderSide(
-              color: isHover
-                  ? accent
-                  : (lightTheme
-                      ? const Color(0xffe5e5e5)
-                      : const Color(0xff333333)),
+          child: Material(
+            color: palette.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: borderRadius,
+              side: BorderSide(
+                color: isHover ? palette.accent : palette.border,
+              ),
             ),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: hasDetails ? _openDetails : null,
-            onHover: (value) {
-              if (isHover != value) setState(() => isHover = value);
-            },
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (project.backgroundImage.isNotEmpty)
-                  Ink(
-                    height: widget.cardWidth * 9 / 16,
-                    decoration: BoxDecoration(
-                      color: lightTheme
-                          ? const Color(0xfff5f5f5)
-                          : const Color(0xff222222),
-                      image: DecorationImage(
-                        image: ResizeImage.resizeIfNeeded(
-                          (widget.cardWidth * 2).round().clamp(320, 1024),
-                          null,
-                          AssetImage(project.backgroundImage),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: hasDetails ? _openDetails : null,
+              onHover: (value) {
+                if (isHover != value) setState(() => isHover = value);
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (project.backgroundImage.isNotEmpty)
+                    Ink(
+                      height: widget.cardWidth * 9 / 16,
+                      decoration: BoxDecoration(
+                        color: palette.surfaceSubtle,
+                        image: DecorationImage(
+                          image: ResizeImage.resizeIfNeeded(
+                            (widget.cardWidth * 2).round().clamp(320, 1024),
+                            null,
+                            AssetImage(project.backgroundImage),
+                          ),
+                          fit: BoxFit.contain,
                         ),
-                        fit: BoxFit.contain,
                       ),
                     ),
-                  ),
-                Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (project.icon.isNotEmpty) ...[
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
-                          child: Image.asset(
-                            project.icon,
-                            width: 40,
-                            height: 40,
-                            cacheWidth: 80,
-                            cacheHeight: 80,
-                            fit: BoxFit.contain,
-                            gaplessPlayback: true,
+                  Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (project.icon.isNotEmpty) ...[
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Image.asset(
+                              project.icon,
+                              width: 40,
+                              height: 40,
+                              cacheWidth: 80,
+                              cacheHeight: 80,
+                              fit: BoxFit.contain,
+                              gaplessPlayback: true,
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                        ],
+                        Text(
+                          project.title,
+                          style: montserratStyle(
+                            color: palette.foreground,
+                            fontSize: 21,
+                            height: 1.35,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.3,
                           ),
                         ),
-                        const SizedBox(height: 20),
-                      ],
-                      Text(
-                        project.title,
-                        style: TextStyle(
-                          color: foreground,
-                          fontSize: 22,
-                          height: 1.4,
-                          fontWeight: FontWeight.w700,
+                        const SizedBox(height: 10),
+                        Text(
+                          project.subTitle,
+                          style: montserratStyle(
+                            color: palette.secondary,
+                            fontSize: 15,
+                            height: 1.65,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        project.subTitle,
-                        style: TextStyle(
-                          color: secondary,
-                          fontSize: 16,
-                          height: 1.65,
-                        ),
-                      ),
-                      if (hasDetails) ...[
-                        const SizedBox(height: 24),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                "프로젝트 상세 보기",
-                                style: TextStyle(
-                                  color: accent,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w600,
+                        if (hasDetails) ...[
+                          const SizedBox(height: 22),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  "프로젝트 상세 보기",
+                                  style: montserratStyle(
+                                    color: palette.accent,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               ),
-                            ),
-                            Icon(Icons.arrow_forward, color: accent, size: 20),
-                          ],
-                        ),
+                              Icon(
+                                Icons.arrow_forward,
+                                color: palette.accent,
+                                size: 18,
+                              ),
+                            ],
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
-      ),
       ),
     );
   }

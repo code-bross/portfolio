@@ -9,167 +9,182 @@ import 'package:folio/widget/customBtn.dart';
 import 'package:folio/widget/customTextHeading.dart';
 import 'package:folio/widget/toolsTechWidget.dart';
 import 'package:provider/provider.dart';
-
 import 'package:universal_html/html.dart' as html;
 
 class AboutDesktop extends StatelessWidget {
-  final _communityLogoHeight = [60.0, 70.0, 30.0];
+  final _communityLogoHeight = [44.0, 50.0, 26.0];
 
   @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
-    double height = MediaQuery.of(context).size.height;
-    double width = MediaQuery.of(context).size.width;
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.02,
-      ),
-      color: _themeProvider.lightTheme ? Colors.white : Colors.black,
-      child: Column(
-        children: [
-          CustomSectionHeading(text: "\nAbout Me"),
-          CustomSectionSubHeading(text: "Get to know me :)"),
-          SizedBox(height: 30.0),
-          Row(
+      width: double.infinity,
+      color: palette.background,
+      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 72),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Image.asset(
-                  'assets/sakun_2.png',
-                  height: height * 0.7,
-                ),
+              const SectionHeader(
+                eyebrow: "ABOUT ME",
+                title: "개발자 소개",
+                subtitle: "안정적인 아키텍처와 매끄러운 사용자 경험을 고민합니다.",
               ),
-              Expanded(
-                flex: width < 1230 ? 2 : 1,
-                child: Container(
-                  padding: EdgeInsets.only(left: width < 1230 ? 25.0 : 0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      AdaptiveText(
-                        "Who am I?",
-                        style: montserratStyle(
-                            color: kPrimaryColor, fontSize: height * 0.025),
-                      ),
-                      SizedBox(
-                        height: height * 0.03,
-                      ),
-                      AdaptiveText(
-                        host.aboutMeTitle,
-                        style: montserratStyle(
-                          fontSize: height * 0.035,
-                          fontWeight: FontWeight.w400,
-                          color: _themeProvider.lightTheme
-                              ? Colors.black
-                              : Colors.white,
-                        ),
-                      ),
-                      SizedBox(
-                        height: height * 0.02,
-                      ),
-                      AdaptiveText(
-                        host.aboutMeDescription,
-                        style: montserratStyle(
-                          fontSize: height * 0.02,
-                          color: Colors.grey[500],
-                          height: 2.0,
-                        ),
-                      ),
-                      SizedBox(
-                        height: height * 0.025,
-                      ),
-                      Container(
-                        decoration: BoxDecoration(
-                          border: Border(
-                            bottom:
-                                BorderSide(color: Colors.grey[800] ?? Colors.grey, width: 2.0),
+              const SizedBox(height: 36),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    flex: 4,
+                    child: Column(
+                      children: [
+                        Container(
+                          height: 400,
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: palette.surface,
+                            borderRadius: BorderRadius.circular(24),
+                            border: Border.all(color: palette.border),
                           ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: height * 0.02,
-                      ),
-                      AdaptiveText(
-                        "Technologies I have worked with:",
-                        style: montserratStyle(
-                            color: kPrimaryColor, fontSize: height * 0.018),
-                      ),
-                      Row(
-                        children: [
-                          for (int i = 0; i < kTools.length; i++)
-                            ToolTechWidget(
-                              techName: kTools[i],
-                            ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: height * 0.02,
-                      ),
-                      Container(
-                        decoration: BoxDecoration(
-                          border: Border(
-                            bottom:
-                                BorderSide(color: Colors.grey[800] ?? Colors.grey, width: 2.0),
-                          ),
-                        ),
-                      ),
-                      SizedBox(
-                        height: height * 0.025,
-                      ),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          AboutMeMetaData(
-                            data: "Name",
-                            information: host.name,
-                          ),
-                          AboutMeMetaData(
-                            data: "Email",
-                            information: host.email,
-                          ),
-                        ],
-                      ),
-                      SizedBox(
-                        height: height * 0.02,
-                      ),
-                      Row(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: OutlinedCustomBtn(
-                              onPressed: () {
-                                html.window.open(host.resumeUrl, "pdf");
-                              },
-                              btnText: "Resume",
+                          clipBehavior: Clip.antiAlias,
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Image.asset(
+                              'assets/sakun_2.png',
+                              height: 370,
+                              fit: BoxFit.contain,
+                              gaplessPlayback: true,
                             ),
                           ),
-                          Container(
-                            width: width * 0.05,
-                            decoration: BoxDecoration(
-                              border: Border(
-                                bottom: BorderSide(
-                                    color: Colors.grey[900] ?? Colors.grey, width: 2.0),
+                        ),
+                        const SizedBox(height: 16),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(20),
+                          decoration: BoxDecoration(
+                            color: palette.surface,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: palette.border),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              AboutMeMetaData(
+                                data: "Name",
+                                information: host.name,
                               ),
+                              const SizedBox(height: 14),
+                              Divider(color: palette.border, height: 1),
+                              const SizedBox(height: 14),
+                              AboutMeMetaData(
+                                data: "Email",
+                                information: host.email,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 28),
+                  Expanded(
+                    flex: 7,
+                    child: Container(
+                      padding: const EdgeInsets.all(32),
+                      decoration: BoxDecoration(
+                        color: palette.surface,
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(color: palette.border),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "WHO AM I",
+                            style: montserratStyle(
+                              color: palette.accent,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.8,
                             ),
                           ),
-                          for (int i = 0; i < kCommunityLogo.length; i++)
-                            CommunityIconBtn(
-                              icon: kCommunityLogo[i],
-                              link: kCommunityLinks[i],
-                              height: _communityLogoHeight[i],
+                          const SizedBox(height: 14),
+                          AdaptiveText(
+                            host.aboutMeTitle,
+                            style: montserratStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.w700,
+                              height: 1.35,
+                              letterSpacing: -0.4,
+                              color: palette.foreground,
                             ),
+                          ),
+                          const SizedBox(height: 18),
+                          AdaptiveText(
+                            host.aboutMeDescription,
+                            style: montserratStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w400,
+                              color: palette.secondary,
+                              height: 1.85,
+                            ),
+                          ),
+                          const SizedBox(height: 28),
+                          Divider(color: palette.border, height: 1),
+                          const SizedBox(height: 24),
+                          Text(
+                            "TECHNOLOGIES",
+                            style: montserratStyle(
+                              color: palette.accent,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.8,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: [
+                              for (final tool in kTools)
+                                ToolTechWidget(techName: tool),
+                            ],
+                          ),
+                          const SizedBox(height: 28),
+                          Divider(color: palette.border, height: 1),
+                          const SizedBox(height: 24),
+                          Wrap(
+                            spacing: 16,
+                            runSpacing: 12,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              OutlinedCustomBtn(
+                                onPressed: () {
+                                  html.window.open(host.resumeUrl, "pdf");
+                                },
+                                btnText: "Resume",
+                              ),
+                              for (int i = 0; i < kCommunityLogo.length; i++)
+                                CommunityIconBtn(
+                                  icon: kCommunityLogo[i],
+                                  link: kCommunityLinks[i],
+                                  height: _communityLogoHeight[i],
+                                ),
+                            ],
+                          ),
                         ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-              Container(
-                width: width < 1230 ? width * 0.05 : width * 0.1,
+                ],
               ),
             ],
-          )
-        ],
+          ),
+        ),
       ),
     );
   }

@@ -106,16 +106,21 @@ class _MainPageState extends State<MainPage> {
   @override
   Widget build(BuildContext context) {
     final _themeProv = Provider.of<ThemeProvider>(context);
+    final palette = AppPalette.of(_themeProv.lightTheme);
+    final isDesktop = MediaQuery.of(context).size.width >= 1100;
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      backgroundColor: _themeProv.lightTheme ? Colors.white : Colors.black,
-      appBar: MediaQuery.of(context).size.width < 1100
+      extendBodyBehindAppBar: false,
+      backgroundColor: palette.background,
+      appBar: !isDesktop
           ? AppBar(
-              iconTheme: IconThemeData(
-                  color: _themeProv.lightTheme ? Colors.black : Colors.white),
+              iconTheme: IconThemeData(color: palette.foreground),
               elevation: 0,
-              backgroundColor:
-                  _themeProv.lightTheme ? Colors.white : Colors.black,
+              scrolledUnderElevation: 0,
+              backgroundColor: palette.background,
+              bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(1),
+                child: Container(height: 1, color: palette.border),
+              ),
               title: const Align(
                 alignment: Alignment.centerRight,
                 child: NavBarLogo(height: 26),
@@ -123,9 +128,7 @@ class _MainPageState extends State<MainPage> {
               titleSpacing: 20,
             )
           : _appBarTabDesktop(context, _themeProv),
-      drawer: MediaQuery.of(context).size.width < 1100
-          ? _appBarMobile(_themeProv)
-          : null,
+      drawer: !isDesktop ? _appBarMobile(_themeProv) : null,
       body: Stack(
         children: [
           SelectionArea(
@@ -146,177 +149,225 @@ class _MainPageState extends State<MainPage> {
 
   Widget _appBarActions(
       String childText, int index, IconData icon, ThemeProvider themeProvider) {
+    final palette = AppPalette.of(themeProvider.lightTheme);
     return MediaQuery.of(context).size.width >= 1100
-        ? EntranceFader(
-            offset: Offset(0, -10),
-            delay: Duration(milliseconds: 100),
-            duration: Duration(milliseconds: 250),
-            child: Container(
-              padding: const EdgeInsets.all(8.0),
-              height: 60.0,
-              child: MaterialButton(
-                hoverColor: kPrimaryColor,
-                onPressed: () => _scroll(index),
-                child: Text(
-                  childText,
-                  style: TextStyle(
-                    color:
-                        themeProvider.lightTheme ? Colors.black : Colors.white,
-                  ),
-                ),
+        ? TextButton(
+            onPressed: () => _scroll(index),
+            style: TextButton.styleFrom(
+              foregroundColor: palette.secondary,
+              overlayColor: palette.accentSoft,
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: Text(
+              childText,
+              style: montserratStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.6,
+                color: palette.foreground,
               ),
             ),
           )
         : Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: MaterialButton(
-              hoverColor: kPrimaryColor.withAlpha(70),
-              onPressed: () {
+            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4.0),
+            child: ListTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              hoverColor: palette.accentSoft,
+              onTap: () {
                 _scroll(index);
                 Navigator.pop(context);
               },
-              child: ListTile(
-                leading: Icon(
-                  icon,
-                  color: kPrimaryColor,
+              leading: Icon(
+                icon,
+                color: palette.accent,
+                size: 20,
+              ),
+              title: Text(
+                childText,
+                style: montserratStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                  color: palette.foreground,
                 ),
-                title: Text(childText,
-                    style: TextStyle(
-                      color: themeProvider.lightTheme
-                          ? Colors.black
-                          : Colors.white,
-                    )),
               ),
             ),
           );
   }
-PreferredSizeWidget _appBarTabDesktop(BuildContext context, ThemeProvider themeProvider) {
-  final size = MediaQuery.of(context).size;
-  
-  return AppBar(
-    elevation: 0.0,
-    backgroundColor: themeProvider.lightTheme ? Colors.white : Colors.black,
-    title: size.width < 780
-        ? EntranceFader(
-            duration: const Duration(milliseconds: 200),
-            offset: const Offset(0, -10),
-            delay: const Duration(milliseconds: 100),
-            child: NavBarLogo(height: 20.0),
-          )
-        : EntranceFader(
-            offset: const Offset(0, -10),
-            duration: const Duration(milliseconds: 200),
-            delay: const Duration(milliseconds: 50),
-            child: NavBarLogo(
-              height: 28,
-            ),
-          ),
-    actions: [
-      for (int i = 0; i < _sectionsName.length; i++)
-        _appBarActions(_sectionsName[i], i, _sectionsIcons[i], themeProvider),
-      EntranceFader(
-        offset: const Offset(0, -10),
-        delay: const Duration(milliseconds: 100),
-        duration: const Duration(milliseconds: 200),
-        child: Container(
-          height: 60.0,
-          width: 120.0,
-          padding: const EdgeInsets.all(8.0),
-          child: MaterialButton(
-            hoverColor: kPrimaryColor.withAlpha(150),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(5.0),
-              side: const BorderSide(color: kPrimaryColor),
-            ),
-            onPressed: () {
-              html.window.open(host.resumePath, "pdf");
-            },
-            child: Text(
-              "RESUME",
-              style: montserratStyle(
-                color: themeProvider.lightTheme ? Colors.black : Colors.white,
-                fontWeight: FontWeight.w300,
-              ),
+
+  PreferredSizeWidget _appBarTabDesktop(
+      BuildContext context, ThemeProvider themeProvider) {
+    final palette = AppPalette.of(themeProvider.lightTheme);
+
+    return PreferredSize(
+      preferredSize: const Size.fromHeight(68),
+      child: Container(
+        height: 68,
+        decoration: BoxDecoration(
+          color: palette.background,
+          border: Border(bottom: BorderSide(color: palette.border)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 40),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 1200),
+            child: Row(
+              children: [
+                EntranceFader(
+                  offset: const Offset(0, -8),
+                  duration: const Duration(milliseconds: 200),
+                  delay: const Duration(milliseconds: 50),
+                  child: InkWell(
+                    onTap: () => _scroll(0),
+                    borderRadius: BorderRadius.circular(8),
+                    child: const NavBarLogo(height: 26),
+                  ),
+                ),
+                const Spacer(),
+                for (int i = 0; i < _sectionsName.length; i++) ...[
+                  _appBarActions(
+                    _sectionsName[i],
+                    i,
+                    _sectionsIcons[i],
+                    themeProvider,
+                  ),
+                  const SizedBox(width: 4),
+                ],
+                const SizedBox(width: 12),
+                ElevatedButton.icon(
+                  onPressed: () {
+                    html.window.open(host.resumePath, "pdf");
+                  },
+                  icon: const Icon(Icons.description_outlined, size: 16),
+                  label: Text(
+                    "RESUME",
+                    style: montserratStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.0,
+                      color: Colors.white,
+                    ),
+                  ),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: kPrimaryColor,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Tooltip(
+                  message: themeProvider.lightTheme ? "Dark mode" : "Light mode",
+                  child: Material(
+                    color: palette.surface,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                      side: BorderSide(color: palette.border),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () {
+                        themeProvider.lightTheme = !themeProvider.lightTheme;
+                      },
+                      child: SizedBox(
+                        width: 40,
+                        height: 40,
+                        child: Icon(
+                          themeProvider.lightTheme
+                              ? Icons.dark_mode_outlined
+                              : Icons.light_mode_outlined,
+                          size: 19,
+                          color: palette.foreground,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
       ),
-      const SizedBox(width: 15.0),
-      SizedBox(
-        height: 30.0,
-        child: Switch(
-          inactiveTrackColor: Colors.grey,
-          value: !themeProvider.lightTheme,
-          onChanged: (value) {
-            themeProvider.lightTheme = !value;
-          },
-          activeColor: kPrimaryColor,
-        ),
-      ),
-      const SizedBox(width: 15.0),
-    ],
-  );
-}
+    );
+  }
 
   Widget _appBarMobile(ThemeProvider theme) {
+    final palette = AppPalette.of(theme.lightTheme);
     return Drawer(
       child: Material(
-        color: theme.lightTheme ? Colors.white : Colors.grey[900],
+        color: palette.surface,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(0, 25.0, 0, 0),
           child: ListView(
             children: [
-              Center(
+              const Center(
                 child: NavBarLogo(
                   height: 28,
                 ),
               ),
-              Divider(
-                color: theme.lightTheme ? Colors.grey[200] : Colors.white,
-              ),
+              const SizedBox(height: 12),
+              Divider(color: palette.border, height: 1),
               ListTile(
                 leading: Icon(
-                  Icons.light_mode,
-                  color: kPrimaryColor,
+                  theme.lightTheme
+                      ? Icons.dark_mode_outlined
+                      : Icons.light_mode_outlined,
+                  color: palette.accent,
                 ),
-                title: Text("Dark Mode",
-                    style: TextStyle(
-                        color: theme.lightTheme ? Colors.black : Colors.white)),
+                title: Text(
+                  "Dark Mode",
+                  style: montserratStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: palette.foreground,
+                  ),
+                ),
                 trailing: Switch(
-                  inactiveTrackColor: Colors.grey,
+                  inactiveTrackColor: palette.border,
                   value: !theme.lightTheme,
                   onChanged: (value) {
                     theme.lightTheme = !value;
                   },
-                  activeColor: kPrimaryColor,
+                  activeColor: palette.accent,
                 ),
               ),
-              Divider(
-                color: theme.lightTheme ? Colors.grey[200] : Colors.white,
-              ),
+              Divider(color: palette.border, height: 1),
+              const SizedBox(height: 8),
               for (int i = 0; i < _sectionsName.length; i++)
                 _appBarActions(_sectionsName[i], i, _sectionsIcons[i], theme),
               Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: MaterialButton(
-                  hoverColor: kPrimaryColor.withAlpha(150),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(5.0),
-                      side: BorderSide(color: kPrimaryColor)),
+                padding: const EdgeInsets.all(16.0),
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: kPrimaryColor,
+                    foregroundColor: Colors.white,
+                    elevation: 0,
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
                   onPressed: () {
                     launchURL(context, host.resumeUrl);
                   },
-                  child: ListTile(
-                    leading: Icon(
-                      Icons.book,
-                      color: Colors.red,
-                    ),
-                    title: Text(
-                      "RESUME",
-                      style: montserratStyle(
-                        fontWeight: FontWeight.w300,
-                        color: theme.lightTheme ? Colors.black : Colors.white,
-                      ),
+                  icon: const Icon(Icons.description_outlined, size: 18),
+                  label: Text(
+                    "RESUME",
+                    style: montserratStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 1.0,
+                      color: Colors.white,
                     ),
                   ),
                 ),

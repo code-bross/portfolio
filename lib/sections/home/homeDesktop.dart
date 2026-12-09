@@ -8,140 +8,275 @@ import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/adaptiveText.dart';
 import 'package:folio/widget/socialMediaIcon.dart';
 import 'package:provider/provider.dart';
+import 'package:universal_html/html.dart' as html;
 
 class HomeDesktop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
-    double height = MediaQuery.of(context).size.height;
-    double width = MediaQuery.of(context).size.width;
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
+    final size = MediaQuery.of(context).size;
+    final heroMinHeight = (size.height - 68).clamp(620.0, 820.0);
 
     return Container(
-      height: height - 50,
-      width: width,
-      child: Stack(
-        children: [
-          Positioned(
-            top: width < 1200 ? height * 0.15 : height * 0.1,
-            right: width * 0.01,
-            child: EntranceFader(
-              offset: Offset.zero,
-              delay: const Duration(milliseconds: 120),
-              duration: const Duration(milliseconds: 350),
-              child: Image.asset(
-                'assets/sakun_2.png',
-                height: width < 1200 ? height * 0.8 : height * 0.85,
-                opacity: const AlwaysStoppedAnimation(0.9),
-                gaplessPlayback: true,
-              ),
-            ),
-          ),
-          Container(
-            margin: EdgeInsets.fromLTRB(width * 0.1, height * 0.2, width * 0.1, 0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AdaptiveText(
-                        "WELCOME TO MY PORTFOLIO! ",
-                        style: montserratStyle(
-                          fontSize: height * 0.03,
-                          fontWeight: FontWeight.w300,
-                          color: _themeProvider.lightTheme
-                              ? Colors.black
-                              : Colors.white,
-                        ),
+      width: double.infinity,
+      constraints: BoxConstraints(minHeight: heroMinHeight),
+      decoration: BoxDecoration(
+        color: palette.background,
+        gradient: RadialGradient(
+          center: const Alignment(0.65, -0.2),
+          radius: 0.9,
+          colors: [
+            palette.accent.withAlpha(lightTheme ? 16 : 32),
+            palette.background,
+          ],
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 64),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                flex: 6,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 8,
                       ),
-                      EntranceFader(
-                        offset: Offset.zero,
-                        delay: const Duration(milliseconds: 180),
-                        duration: const Duration(milliseconds: 350),
-                        child: Image.asset(
-                          "assets/hi.webp",
-                          height: height * 0.05,
-                          gaplessPlayback: true,
-                        ),
+                      decoration: BoxDecoration(
+                        color: palette.surface,
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: palette.border),
                       ),
-                    ],
-                  ),
-                  SizedBox(
-                    height: height * 0.04,
-                  ),
-                  AdaptiveText(
-                    host.nickName,
-                    style: montserratStyle(
-                        fontSize: width < 1200 ? height * 0.085 : height * 0.095,
-                        fontWeight: FontWeight.w100,
-                        color: _themeProvider.lightTheme
-                            ? Colors.black
-                            : Colors.white,
-                        letterSpacing: 4.0),
-                  ),
-                  AdaptiveText(
-                    host.name,
-                    style: montserratStyle(
-                        color: _themeProvider.lightTheme
-                            ? Colors.black
-                            : Colors.white,
-                        fontSize: width < 1200 ? height * 0.085 : height * 0.095,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: 5.0),
-                  ),
-                  EntranceFader(
-                    offset: const Offset(-10, 0),
-                    delay: const Duration(milliseconds: 120),
-                    duration: const Duration(milliseconds: 350),
-                    child: SelectionContainer.disabled(
-                      child: RepaintBoundary(
-                        child: Row(
-                          children: [
-                            Icon(
-                              Icons.play_arrow_rounded,
-                              color: kPrimaryColor,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Image.asset(
+                            "assets/hi.webp",
+                            height: 20,
+                            gaplessPlayback: true,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            "WELCOME TO MY PORTFOLIO",
+                            style: montserratStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 1.4,
+                              color: palette.secondary,
                             ),
-                            AnimatedTextKit(
-                                isRepeatingAnimation: false,
-                                pause: const Duration(milliseconds: 200),
-                                animatedTexts: host.positions
-                                    .map((e) => TypewriterAnimatedText(
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    AdaptiveText(
+                      host.nickName,
+                      style: montserratStyle(
+                        fontSize: size.width < 1200 ? 22 : 26,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.4,
+                        color: palette.accent,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    AdaptiveText(
+                      host.name,
+                      style: montserratStyle(
+                        color: palette.foreground,
+                        fontSize: size.width < 1200 ? 52 : 68,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -1.8,
+                        height: 1.08,
+                      ),
+                    ),
+                    const SizedBox(height: 18),
+                    EntranceFader(
+                      offset: const Offset(-10, 0),
+                      delay: const Duration(milliseconds: 120),
+                      duration: const Duration(milliseconds: 350),
+                      child: SelectionContainer.disabled(
+                        child: RepaintBoundary(
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 10,
+                                height: 10,
+                                decoration: BoxDecoration(
+                                  color: palette.accent,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: AnimatedTextKit(
+                                  isRepeatingAnimation: false,
+                                  pause: const Duration(milliseconds: 200),
+                                  animatedTexts: host.positions
+                                      .map(
+                                        (e) => TypewriterAnimatedText(
                                           e,
                                           textStyle: montserratStyle(
-                                            fontSize: height * 0.03,
-                                            fontWeight: FontWeight.w200,
-                                            color: _themeProvider.lightTheme
-                                                ? Colors.black
-                                                : Colors.white,
+                                            fontSize: 22,
+                                            fontWeight: FontWeight.w500,
+                                            color: palette.secondary,
                                           ),
-                                        ))
-                                    .toList())
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 540),
+                      child: AdaptiveText(
+                        host.aboutMeTitle,
+                        style: montserratStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400,
+                          color: palette.secondary,
+                          height: 1.7,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 32),
+                    Wrap(
+                      spacing: 14,
+                      runSpacing: 12,
+                      children: [
+                        ElevatedButton.icon(
+                          onPressed: () {
+                            html.window.open(host.resumePath, "pdf");
+                          },
+                          icon: const Icon(Icons.description_outlined, size: 18),
+                          label: const Text("이력서 보기"),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: kPrimaryColor,
+                            foregroundColor: Colors.white,
+                            elevation: 0,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 18,
+                            ),
+                            textStyle: montserratStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => launchURL(context, host.githubUrl),
+                          icon: const Icon(Icons.open_in_new, size: 18),
+                          label: const Text("GitHub"),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: palette.foreground,
+                            side: BorderSide(color: palette.border),
+                            backgroundColor: palette.surface,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 18,
+                            ),
+                            textStyle: montserratStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 36),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: List.generate(
+                        kSocialIcons.length,
+                        (index) => WidgetAnimator(
+                          child: SocialMediaIconBtn(
+                            icon: kSocialIcons[index],
+                            socialLink: kSocialLinks[index],
+                            height: 19,
+                            horizontalPadding: 5,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 48),
+              Expanded(
+                flex: 4,
+                child: EntranceFader(
+                  offset: const Offset(0, 12),
+                  delay: const Duration(milliseconds: 120),
+                  duration: const Duration(milliseconds: 350),
+                  child: RepaintBoundary(
+                    child: Container(
+                      height: size.width < 1200 ? 440 : 520,
+                      decoration: BoxDecoration(
+                        color: palette.surface,
+                        borderRadius: BorderRadius.circular(28),
+                        border: Border.all(color: palette.border),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            palette.surface,
+                            palette.surfaceSubtle,
                           ],
                         ),
                       ),
-                    ),
-                  ),
-                  SizedBox(
-                    height: height * 0.05,
-                  ),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: List.generate(
-                      kSocialIcons.length,
-                      (index) => WidgetAnimator(
-                        child: SocialMediaIconBtn(
-                          icon: kSocialIcons[index],
-                          socialLink: kSocialLinks[index],
-                          height: height * 0.035,
-                          horizontalPadding: width * 0.005,
-                        ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: RadialGradient(
+                                center: const Alignment(0, -0.15),
+                                radius: 0.85,
+                                colors: [
+                                  palette.accent.withAlpha(lightTheme ? 24 : 44),
+                                  Colors.transparent,
+                                ],
+                              ),
+                            ),
+                          ),
+                          Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Image.asset(
+                              'assets/sakun_2.png',
+                              fit: BoxFit.contain,
+                              height: size.width < 1200 ? 410 : 490,
+                              gaplessPlayback: true,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-              ],
-            ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

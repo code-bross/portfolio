@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
 import 'package:folio/provider/themeStyles.dart';
 import 'package:provider/provider.dart';
@@ -14,18 +13,25 @@ class OutlinedCustomBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
-    return MaterialButton(
-      hoverColor: kPrimaryColor.withAlpha(150),
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(5.0),
-          side: BorderSide(color: kPrimaryColor)),
-      onPressed: () => onPressed,
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: palette.foreground,
+        side: BorderSide(color: palette.border),
+        backgroundColor: palette.surface,
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.0),
+        ),
+      ),
+      onPressed: () => onPressed(),
       child: Text(
         btnText,
         style: montserratStyle(
-          fontWeight: FontWeight.w300,
-          color: _themeProvider.lightTheme ? Colors.black : Colors.white,
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+          color: palette.foreground,
         ),
       ),
     );
@@ -52,9 +58,16 @@ class CustomFilledBtn extends StatelessWidget {
     return SizedBox(
       height: height,
       width: width,
-      child: MaterialButton(
-        color: btnColor,
-        onPressed: () => onPressed,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: btnColor,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+        ),
+        onPressed: () => onPressed(),
         child: child,
       ),
     );
