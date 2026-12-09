@@ -61,7 +61,7 @@ class HomeDesktop extends StatelessWidget {
                         delay: Duration(seconds: 2),
                         duration: Duration(milliseconds: 800),
                         child: Image.asset(
-                          "assets/hi.gif",
+                          "assets/hi.webp",
                           height: height * 0.05,
                         ),
                       ),
@@ -101,7 +101,7 @@ class HomeDesktop extends StatelessWidget {
                           color: kPrimaryColor,
                         ),
                         AnimatedTextKit(
-                            isRepeatingAnimation: true,
+                            isRepeatingAnimation: false,
                             pause: Duration(milliseconds: 200),
                             animatedTexts: host.positions
                                 .map((e) => TypewriterAnimatedText(

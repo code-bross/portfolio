@@ -1,4 +1,3 @@
-import 'package:flutter/rendering.dart';
 import 'package:folio/provider/themeProvider.dart';
 import 'package:provider/provider.dart';
 import 'package:universal_html/html.dart' as html;
@@ -35,10 +34,7 @@ extension GlobalKeyExtension on GlobalKey {
 
 
 class _MainPageState extends State<MainPage> {
-  ThemeProvider _themeProviders = ThemeProvider();
-  bool isPressed = false;
-  bool _isScrollingDown = false;
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
 
   final List<String> _sectionsName = [
     "HOME",
@@ -102,32 +98,8 @@ class _MainPageState extends State<MainPage> {
   }
 
   @override
-  void initState() {
-    _scrollController = _themeProviders.scrollController;
-    _scrollController.addListener(() {
-      if (_scrollController.position.userScrollDirection ==
-          ScrollDirection.reverse) {
-        if (!_isScrollingDown) {
-          _isScrollingDown = true;
-          setState(() {});
-        }
-      }
-
-      if (_scrollController.position.userScrollDirection ==
-          ScrollDirection.forward) {
-        if (_isScrollingDown) {
-          _isScrollingDown = false;
-          setState(() {});
-        }
-      }
-    });
-    super.initState();
-  }
-
-  @override
   void dispose() {
     _scrollController.dispose();
-    _scrollController.removeListener(() {});
     super.dispose();
   }
 
@@ -161,16 +133,10 @@ class _MainPageState extends State<MainPage> {
             sectionsLength: _sectionsName.length + 1,
             sectionWidget: sectionWidget,
           ),
-          _isScrollingDown
-              ? Positioned(
-                  bottom: 90,
-                  right: 0,
-                  child: EntranceFader(
-                      offset: Offset(0, 20),
-                      child: ArrowOnTop(
-                        onPressed: () => _scroll(0),
-                      )))
-              : Container()
+          ScrollToTop(
+            scrollController: _scrollController,
+            onPressed: () => _scroll(0),
+          ),
         ],
       ),
     );

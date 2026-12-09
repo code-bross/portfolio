@@ -46,7 +46,7 @@ class HomeTab extends StatelessWidget {
                       ),
                     ),
                     Image.asset(
-                      "assets/hi.gif",
+                      "assets/hi.webp",
                       height: height * 0.05,
                     ),
                   ],
@@ -80,7 +80,7 @@ class HomeTab extends StatelessWidget {
                       color: kPrimaryColor,
                     ),
                     AnimatedTextKit(
-                        isRepeatingAnimation: true,
+                        isRepeatingAnimation: false,
                         pause: Duration(milliseconds: 200),
                         animatedTexts: host.positions
                             .map((e) => TypewriterAnimatedText(

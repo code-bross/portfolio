@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_custom_tabs/flutter_custom_tabs.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:url_launcher/url_launcher.dart' as UrlLauncher;
 
 import 'generated/assets.dart';
@@ -9,8 +10,8 @@ const Color kPrimaryColor = Color(0xffC0392B);
 
 // Social Media
 const kSocialIcons = [
-  "https://img.icons8.com/material-rounded/384/ffffff/github.png",
-  "https://img.icons8.com/ios-filled/50/000000/linkedin-circled--v5.png"
+  FontAwesomeIcons.github,
+  FontAwesomeIcons.linkedin,
 ];
 
 const kSocialLinks = [
@@ -294,7 +295,7 @@ var projects = [
       '한투 - 한국투자증권,주식,MTS,증권,주식어플,해외주식',
       Assets.projectsLogoKIS,
       'https://play.google.com/store/apps/details?id=com.truefriend.neosmartarenewal',
-      Assets.projectsBgKIS,
+      'assets/projects/previews/kis.webp',
       "주요업무 : 한국투자증권 MTS 국 앱 개편 및 유지보수\n> 국내 MTS 개편 및 유지보수\n> JUnit Test, Android Instrument UI Test 개발\n> Gitlab 기반의 CI/CD 작업 (Android)\n> sonarqube, sparrow, whitesource analyze, firebase distribution, gitlab release 등\n> FormDe 기반으로 화면이동 설계 \n> Room, Koin 기반으로한 MVI framework 설계\n> 홈 보유, 홈 카드 섹션등 개발",
       [
         Assets.KIS1,
@@ -310,7 +311,7 @@ var projects = [
       '한국투자증권 인도네시아 MTS - iKISI',
       Assets.projectsLogoiKISI,
       'https://play.google.com/store/apps/details?id=com.koreainvestment.indonesia',
-      Assets.projectsBgiKISI,
+      'assets/projects/previews/ikisi.webp',
       "주요업무 : 한국투자증권 MTS 인도네시아 앱 신규 개발 및 유지보수\n> 인도네시아 MTS 신규 플랫폼 개발 및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> GithubAction 기반의 CI/CD 작업 (Android)\n> sonarqube, firebase distribution, github release 등\n> Compose Navigation Component 기반으로 화면이동 설계 \n> Room, Hilt 기반으로한 MVI framework 설계\n> WatchList, 종목 상세 개발 \n> Firebase event tracking을 기반으로 한 User segment 분류",
       [
         Assets.iKISI1,
@@ -327,7 +328,7 @@ var projects = [
       '한국투자증권 베트남 MTS - iKIS',
       Assets.projectsLogoiKIS,
       'https://play.google.com/store/apps/details?id=com.koreainvestment.vietnam',
-      Assets.projectsBgiKIS,
+      'assets/projects/previews/ikis.webp',
       "주요업무 : 한국투자증권 MTS 베트남 앱 신규 개발 및 유지보수\n> 베트남 MTS 신규 플랫폼 개발 및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> GithubAction 기반의 CI/CD 작업 (Android)\n> sonarqube, firebase distribution, github release 등\n> Compose Navigation Component 기반으로 화면이동 설계 \n> Room, Hilt 기반으로한 MVI framework 설계\n> WatchList, 종목 상세 개발 \n> Firebase event tracking을 기반으로 한 User segment 분류\n> Firebase Inapp message custom 개발",
       [
         Assets.iKIS1,
@@ -343,7 +344,7 @@ var projects = [
       '처음 만나는 건물재테크, 카사 - Kasa',
       Assets.projectsLogoKasa,
       'https://play.google.com/store/apps/details?id=network.kasa.exchange',
-      Assets.projectsBgKasa,
+      'assets/projects/previews/kasa.webp',
       "Kasa 앱 신규 개발 및 유지보수\n> 국내 프롭테크 샌드박스 규정내 신규 플랫폼 개발및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> A/B Test를 위한 Firebase Analytics & RemoteConfig 설계\n> Teamcity 기반의 CI/CD 작업 (iOS/Android)\n> sonarqube, firebase distribution, github release 등\n> Navigation Component 기반으로 화면이동 설계 \n> 하나은행 계좌 생성및 연결작업\n> 차트 라이브러리를 이용한 거래 추이 그래프, 공시지가 추이 그래프 개발 > 카카오 인증서 / 네이버 인증서를 통한 수익자총회 투표 기능 개발\n> Firebase event tracking을 기반으로 한 User segment 분류\n> Firebase Inapp message custom 개발\n> Client chapter leader, iOS engineer 인력관리",
       [
         Assets.kasaBgKasa1,
@@ -358,7 +359,7 @@ var projects = [
       '모바일 그린라이프 - 알약M',
       Assets.projectsLogoAlyacm,
       'https://play.google.com/store/apps/details?id=com.estsoft.alyac',
-      Assets.projectsBgAlyacm,
+      'assets/projects/previews/alyacm.webp',
       "주요업무 : Kasa 앱 신규 개발 및 유지보수\n> 국내 프롭테크 샌드박스 규정내 신규 플랫폼 개발및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> A/B Test를 위한 Firebase Analytics & RemoteConfig 설계\n> Teamcity 기반의 CI/CD 작업 (iOS/Android)\n> sonarqube, firebase distribution, github release 등\n> Navigation Component 기반으로 화면이동 설계 > 하나은행 계좌 생성및 연결작업\n> 차트 라이브러리를 이용한 거래 추이 그래프, 공시지가 추이 그래프 개발 > 카카오 인증서 / 네이버 인증서를 통한 수익자총회 투표 기능 개발\n> Firebase event tracking을 기반으로 한 User segment 분류\n> Firebase Inapp message custom 개발\n> Client chapter leader, iOS engineer 인력관리",
       [
         Assets.alyacmAlyacm1,

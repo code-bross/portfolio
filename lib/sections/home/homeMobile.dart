@@ -56,7 +56,7 @@ class _HomeMobileState extends State<HomeMobile> {
                           fontWeight: FontWeight.w200),
                     ),
                     Image.asset(
-                      "assets/hi.gif",
+                      "assets/hi.webp",
                       height: height * 0.03,
                     ),
                   ],
@@ -91,7 +91,7 @@ class _HomeMobileState extends State<HomeMobile> {
                     ),
                     Expanded(
                       child: AnimatedTextKit(
-                          isRepeatingAnimation: true,
+                          isRepeatingAnimation: false,
                           pause: Duration(milliseconds: 200),
                           animatedTexts: host.positions
                               .map((e) => TypewriterAnimatedText(
