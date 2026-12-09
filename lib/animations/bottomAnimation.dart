@@ -5,67 +5,82 @@ class Animator extends StatefulWidget {
   final Widget child;
   final Duration time;
 
-  const Animator({Key? key, required this.child, required this.time}) : super(key: key);
+  const Animator({Key? key, required this.child, required this.time})
+      : super(key: key);
 
   @override
   _AnimatorState createState() => _AnimatorState();
 }
 
-class _AnimatorState extends State<Animator> with SingleTickerProviderStateMixin {
-  late Timer timer;
-  late AnimationController animationController;
-  late Animation<double> animation;
+class _AnimatorState extends State<Animator>
+    with SingleTickerProviderStateMixin {
+  Timer? _timer;
+  late final AnimationController _animationController;
+  late final Animation<double> _animation;
 
   @override
   void initState() {
     super.initState();
-    animationController = AnimationController(
-      duration: const Duration(seconds: 1),
+    _animationController = AnimationController(
+      duration: const Duration(milliseconds: 350),
       vsync: this,
     );
-    animation = CurvedAnimation(
-      parent: animationController,
-      curve: Curves.easeInOut,
+    _animation = CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeOutCubic,
     );
-    timer = Timer(widget.time, animationController.forward);
+    if (widget.time == Duration.zero) {
+      _animationController.forward();
+    } else {
+      _timer = Timer(widget.time, () {
+        if (mounted) {
+          _animationController.forward();
+        }
+      });
+    }
   }
 
   @override
   void dispose() {
-    animationController.dispose();
-    timer.cancel();
+    _timer?.cancel();
+    _animationController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: animation,
-      child: widget.child,
-      builder: (BuildContext context, Widget? child) {
-        return Opacity(
-          opacity: animation.value,
-          child: Transform.translate(
-            offset: Offset(0.0, -50 + animation.value * 50),
+    return FadeTransition(
+      opacity: _animation,
+      child: AnimatedBuilder(
+        animation: _animation,
+        child: widget.child,
+        builder: (BuildContext context, Widget? child) {
+          final dy = (1.0 - _animation.value) * -24.0;
+          if (dy == 0.0) return child!;
+          return Transform.translate(
+            offset: Offset(0.0, dy),
             child: child,
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }
 
-// 글로벌 변수 관리
 Timer? _globalTimer;
-Duration _globalDuration = Duration();
+Duration _globalDuration = Duration.zero;
+const Duration _maxStaggerDelay = Duration(milliseconds: 240);
 
 Duration wait() {
   _globalTimer?.cancel();
-  _globalTimer = Timer(const Duration(microseconds: 120), () {
-    _globalDuration = Duration();
+  _globalTimer = Timer(const Duration(milliseconds: 50), () {
+    _globalDuration = Duration.zero;
   });
-  _globalDuration += const Duration(milliseconds: 300);
-  return _globalDuration;
+  final delay = _globalDuration;
+  if (_globalDuration < _maxStaggerDelay) {
+    _globalDuration += const Duration(milliseconds: 50);
+  }
+  return delay;
 }
 
 class WidgetAnimator extends StatelessWidget {

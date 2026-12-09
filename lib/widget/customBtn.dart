@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:provider/provider.dart';
 
 class OutlinedCustomBtn extends StatelessWidget {
@@ -23,7 +23,7 @@ class OutlinedCustomBtn extends StatelessWidget {
       onPressed: () => onPressed,
       child: Text(
         btnText,
-        style: GoogleFonts.montserrat(
+        style: montserratStyle(
           fontWeight: FontWeight.w300,
           color: _themeProvider.lightTheme ? Colors.black : Colors.white,
         ),

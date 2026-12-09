@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 class EntranceFader extends StatefulWidget {
@@ -10,7 +11,7 @@ class EntranceFader extends StatefulWidget {
     Key? key,
     required this.child,
     this.delay = const Duration(milliseconds: 0),
-    this.duration = const Duration(milliseconds: 400),
+    this.duration = const Duration(milliseconds: 300),
     this.offset = const Offset(0.0, 32.0),
   }) : super(key: key);
 
@@ -20,9 +21,10 @@ class EntranceFader extends StatefulWidget {
 
 class EntranceFaderState extends State<EntranceFader>
     with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<double> _dxAnimation;
-  late Animation<double> _dyAnimation;
+  late final AnimationController _controller;
+  late final Animation<double> _opacityAnimation;
+  late final Animation<Offset> _offsetAnimation;
+  Timer? _timer;
 
   @override
   void initState() {
@@ -31,40 +33,47 @@ class EntranceFaderState extends State<EntranceFader>
       vsync: this,
       duration: widget.duration,
     );
-    _dxAnimation = Tween<double>(
-      begin: widget.offset.dx,
-      end: 0.0,
-    ).animate(_controller);
-    _dyAnimation = Tween<double>(
-      begin: widget.offset.dy,
-      end: 0.0,
-    ).animate(_controller);
+    final curved = CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeOutCubic,
+    );
+    _opacityAnimation = curved;
+    _offsetAnimation = Tween<Offset>(
+      begin: widget.offset,
+      end: Offset.zero,
+    ).animate(curved);
 
-    Future.delayed(widget.delay, () {
-      if (mounted) {
-        _controller.forward();
-      }
-    });
+    if (widget.delay == Duration.zero) {
+      _controller.forward();
+    } else {
+      _timer = Timer(widget.delay, () {
+        if (mounted) {
+          _controller.forward();
+        }
+      });
+    }
   }
 
   @override
   void dispose() {
+    _timer?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _controller,
-      builder: (context, child) => Opacity(
-        opacity: _controller.value,
-        child: Transform.translate(
-          offset: Offset(_dxAnimation.value, _dyAnimation.value),
-          child: child,
-        ),
+    return FadeTransition(
+      opacity: _opacityAnimation,
+      child: AnimatedBuilder(
+        animation: _offsetAnimation,
+        builder: (context, child) {
+          final offset = _offsetAnimation.value;
+          if (offset == Offset.zero) return child!;
+          return Transform.translate(offset: offset, child: child);
+        },
+        child: widget.child,
       ),
-      child: widget.child,
     );
   }
 }

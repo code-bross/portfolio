@@ -217,7 +217,7 @@ final host = PortfolioHost(
     'assets/assets/resume/resume.pdf',
     'https://code-bross.github.io/portfolio/assets/assets/resume/resume.pdf',
     'Mobile client developer \nBackend developer \n(android, flutter, python)',
-    '새로운 아이디어를 도출해내고 실현하는 것을 좋아하며,\n주어진일을 빠르고 효율적으로 처리하는 것을 목표로 합니다.\n현재는 개발자로서 더 성장할 수 있는 방법을 고민 중이며,\n일을 효율적으로 하는 방법, 더 나은 방향으로 커뮤니케이션하는 방법 등에 관심이 많습니다.');
+    '• 누적 다운로드 1,000만 이상의 대규모 MTS(한국투자증권) 개발 및 유지보수 경험\n• Kasa, 베트남/인도네시아 MTS 등 0에서 1을 만드는 신규 서비스 런칭 4회 이상\n• MVI, Clean Architecture, Multi-module 설계를 통한 확장성 있는 아키텍처 구축 선호\n• CI/CD 자동화 및 UI Test 도입을 통해 개발 프로세스 효율화를 지향하는 엔지니어\n\n새로운 아이디어를 도출해내고 실현하는 것을 좋아하며,\n주어진 일을 빠르고 효율적으로 처리하는 것을 목표로 합니다.\n현재는 개발자로서 더 성장할 수 있는 방법을 고민 중이며,\n일을 효율적으로 하는 방법, 더 나은 방향으로 커뮤니케이션하는 방법 등에 관심이 많습니다.');
 
 class PortfolioHost {
   final String name;
@@ -289,14 +289,13 @@ class ServiceSectionModel {
 }
 
 var projects = [
-
   ProjectModel(
       '한국투자증권 MTS',
       '한투 - 한국투자증권,주식,MTS,증권,주식어플,해외주식',
       Assets.projectsLogoKIS,
       'https://play.google.com/store/apps/details?id=com.truefriend.neosmartarenewal',
       'assets/projects/previews/kis.webp',
-      "주요업무 : 한국투자증권 MTS 국 앱 개편 및 유지보수\n> 국내 MTS 개편 및 유지보수\n> JUnit Test, Android Instrument UI Test 개발\n> Gitlab 기반의 CI/CD 작업 (Android)\n> sonarqube, sparrow, whitesource analyze, firebase distribution, gitlab release 등\n> FormDe 기반으로 화면이동 설계 \n> Room, Koin 기반으로한 MVI framework 설계\n> 홈 보유, 홈 카드 섹션등 개발",
+      "주요업무 : 국내 MTS 신규 기능 개발 및 유지보수\n> GitLab CI/CD 자동화 배포 프로세스 구축으로 빌드·배포 소요시간 30% 단축 (Firebase Distribution, GitLab Release, Play Store Upload)\n> JUnit Test, Android Instrument UI Test 개발\n> Version Catalog, Multi-Module, Multi-Flavor 적용 및 Jetpack Compose 도입\n> 홈 보유, 국내 현재가 개편, 국내/해외탭 개편, 배당 내역 개편, 그때판 주식, 내 종목 커뮤니티, 공공 마이데이터 연동 구현\n> 실시간 시세 LiveData → StateFlow 마이그레이션으로 메인 스레드 부하 해소 및 저사양 기기 렌더링 성능 개선\n> Retrofit Interceptor 인증 체계 구축 및 화면 이동 Argument Encoder/Decoder 템플릿화\n> Web ↔ Native, Legacy Socket ↔ Web, Formde ↔ Native 하이브리드 인터페이스 규격 정의 및 구현",
       [
         Assets.KIS1,
         Assets.KIS2,
@@ -312,7 +311,7 @@ var projects = [
       Assets.projectsLogoiKISI,
       'https://play.google.com/store/apps/details?id=com.koreainvestment.indonesia',
       'assets/projects/previews/ikisi.webp',
-      "주요업무 : 한국투자증권 MTS 인도네시아 앱 신규 개발 및 유지보수\n> 인도네시아 MTS 신규 플랫폼 개발 및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> GithubAction 기반의 CI/CD 작업 (Android)\n> sonarqube, firebase distribution, github release 등\n> Compose Navigation Component 기반으로 화면이동 설계 \n> Room, Hilt 기반으로한 MVI framework 설계\n> WatchList, 종목 상세 개발 \n> Firebase event tracking을 기반으로 한 User segment 분류",
+      "주요업무 : 인도네시아 현지 MTS 신규 플랫폼 개발 및 유지보수\n> 인도네시아 현지 MTS 신규 플랫폼 개발 및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> GitHub Actions 기반 CI/CD 구축 (SonarQube, Firebase Distribution, GitHub Release, Play Store Upload)\n> MVI Pattern 기반 Clean Architecture 및 Multi-Module, Room Local Database 설계\n> Compose Navigation Component 기반 화면 이동 설계 및 허가된 스토어 설치 검증 구현\n> 워치리스트, 종목 상세, 검색, 종목 데이터 Sync, 실시간 시세 개발\n> Legacy MTS 분석용 로깅 제공 및 원천 데이터 분석\n> Room 일관 파이프라인으로 실시간 거래 트랜잭션 상하 페이징·실시간 데이터 싱크 유지\n> ByPass API String DTO 대응을 위한 value class 기반 Serializer 분기 파싱 구현",
       [
         Assets.iKISI1,
         Assets.iKISI2,
@@ -329,7 +328,7 @@ var projects = [
       Assets.projectsLogoiKIS,
       'https://play.google.com/store/apps/details?id=com.koreainvestment.vietnam',
       'assets/projects/previews/ikis.webp',
-      "주요업무 : 한국투자증권 MTS 베트남 앱 신규 개발 및 유지보수\n> 베트남 MTS 신규 플랫폼 개발 및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> GithubAction 기반의 CI/CD 작업 (Android)\n> sonarqube, firebase distribution, github release 등\n> Compose Navigation Component 기반으로 화면이동 설계 \n> Room, Hilt 기반으로한 MVI framework 설계\n> WatchList, 종목 상세 개발 \n> Firebase event tracking을 기반으로 한 User segment 분류\n> Firebase Inapp message custom 개발",
+      "주요업무 : 베트남 현지 MTS 신규 플랫폼 개발 및 유지보수\n> 베트남 현지 MTS 신규 플랫폼 개발 및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> GitHub Actions 기반 CI/CD 구축 (SonarQube, Firebase Distribution, GitHub Release, Play Store Upload)\n> MVI Pattern 기반 Clean Architecture 및 Multi-Module, Room Local Database 설계\n> Compose Navigation Component 기반 화면 이동 설계 및 허가된 스토어 설치 검증 구현\n> 워치리스트, 종목 상세, 검색, 종목 데이터 Sync, 실시간 시세 개발\n> Redash 구축을 통한 Funnel 분석 및 지표 대시보드 구성\n> Room 일관 파이프라인으로 실시간 거래 트랜잭션 상하 페이징·실시간 데이터 싱크 유지",
       [
         Assets.iKIS1,
         Assets.iKIS2,
@@ -345,7 +344,7 @@ var projects = [
       Assets.projectsLogoKasa,
       'https://play.google.com/store/apps/details?id=network.kasa.exchange',
       'assets/projects/previews/kasa.webp',
-      "Kasa 앱 신규 개발 및 유지보수\n> 국내 프롭테크 샌드박스 규정내 신규 플랫폼 개발및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> A/B Test를 위한 Firebase Analytics & RemoteConfig 설계\n> Teamcity 기반의 CI/CD 작업 (iOS/Android)\n> sonarqube, firebase distribution, github release 등\n> Navigation Component 기반으로 화면이동 설계 \n> 하나은행 계좌 생성및 연결작업\n> 차트 라이브러리를 이용한 거래 추이 그래프, 공시지가 추이 그래프 개발 > 카카오 인증서 / 네이버 인증서를 통한 수익자총회 투표 기능 개발\n> Firebase event tracking을 기반으로 한 User segment 분류\n> Firebase Inapp message custom 개발\n> Client chapter leader, iOS engineer 인력관리",
+      "주요업무 : Kasa 앱 신규 개발 및 유지보수\n> 국내 최초 부동산 토큰화 투자 플랫폼(프롭테크 샌드박스) 개발 및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> A/B Test를 위한 Firebase Analytics & RemoteConfig 설계, User Segment 분류 및 커스텀 In-App Message 개발\n> TeamCity 기반 iOS/Android CI/CD 구축 (SonarQube, Firebase Distribution, GitHub Release)\n> Navigation Component 기반 화면 이동 설계 및 Custom Navigator로 include 상호참조 StackOverflow 해결\n> 하나은행 계좌 생성·연결, 거래·공시지가 추이 차트, 카카오·네이버 인증서 기반 수익자총회 투표 기능 개발\n> ContentObserver 기반 무권한 스크린샷 탐지 및 Multi Lifecycle Owner 커스텀 ViewModel 구현\n> Client Chapter Leader로서 iOS 엔지니어 인력 관리",
       [
         Assets.kasaBgKasa1,
         Assets.kasaBgKasa2,
@@ -360,7 +359,7 @@ var projects = [
       Assets.projectsLogoAlyacm,
       'https://play.google.com/store/apps/details?id=com.estsoft.alyac',
       'assets/projects/previews/alyacm.webp',
-      "주요업무 : Kasa 앱 신규 개발 및 유지보수\n> 국내 프롭테크 샌드박스 규정내 신규 플랫폼 개발및 런칭\n> JUnit Test, Android Instrument UI Test 개발\n> A/B Test를 위한 Firebase Analytics & RemoteConfig 설계\n> Teamcity 기반의 CI/CD 작업 (iOS/Android)\n> sonarqube, firebase distribution, github release 등\n> Navigation Component 기반으로 화면이동 설계 > 하나은행 계좌 생성및 연결작업\n> 차트 라이브러리를 이용한 거래 추이 그래프, 공시지가 추이 그래프 개발 > 카카오 인증서 / 네이버 인증서를 통한 수익자총회 투표 기능 개발\n> Firebase event tracking을 기반으로 한 User segment 분류\n> Firebase Inapp message custom 개발\n> Client chapter leader, iOS engineer 인력관리",
+      "주요업무 : 알약M v1/v2 앱 신규 개발 및 유지보수\n> 알약M 1.x → 2.x 마이그레이션 및 Kotlin 도입(약 30%), 리팩토링을 통한 앱 크래시율 9.5%p 개선(안정성 99.5% 달성)\n> 앱 내 멀티 광고 SDK 연동 엔진 및 광고 모듈 개발\n> Appium 기반 자동화 테스트 및 타 엔진 샘플 검사 모듈 개발\n> CI/CD 구축, 글로벌 서비스화 및 카카오톡 파일 정리 등 신규 기능 개발\n> 구글 전화·SMS 권한 강화 정책 대응: 알림 접근 권한 기반 URL 분석으로 스미싱 탐지 기능 유지\n> 프로세스 탐지 주기적 폴링으로 인한 배터리 과다 소비 이슈를 FileObserver 기반 변경 감지 방식으로 개선",
       [
         Assets.alyacmAlyacm1,
         Assets.alyacmAlyacm2,

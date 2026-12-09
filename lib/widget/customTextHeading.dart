@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/adaptiveText.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class CustomSectionHeading extends StatelessWidget {
@@ -16,7 +16,7 @@ class CustomSectionHeading extends StatelessWidget {
     return AdaptiveText(
       text,
       textAlign: TextAlign.start,
-      style: GoogleFonts.montserrat(
+      style: montserratStyle(
         fontSize: width < 600
             ? 32.0
             : MediaQuery.of(context).size.height * 0.075,
@@ -40,7 +40,7 @@ class CustomSectionSubHeading extends StatelessWidget {
     return AdaptiveText(
       text,
       textAlign: TextAlign.start,
-      style: GoogleFonts.montserrat(
+      style: montserratStyle(
         fontWeight: FontWeight.w200,
         color: _themeProvider.lightTheme ? Colors.black : Colors.white,
       ),

@@ -6,10 +6,10 @@ import 'package:provider/provider.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/aboutMeMetaData.dart';
 import 'package:folio/widget/communityIconBtn.dart';
 import 'package:folio/widget/toolsTechWidget.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AboutTab extends StatelessWidget {
   final _communityLogoHeight = [60.0, 70.0, 30.0];
@@ -40,7 +40,7 @@ class AboutTab extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               "Who am I?",
-              style: GoogleFonts.montserrat(
+              style: montserratStyle(
                   color: kPrimaryColor, fontSize: height * 0.028),
             ),
           ),
@@ -49,7 +49,7 @@ class AboutTab extends StatelessWidget {
           ),
           Text(
             host.aboutMeTitle,
-            style: GoogleFonts.montserrat(
+            style: montserratStyle(
               fontSize: height * 0.035,
               fontWeight: FontWeight.w400,
               color: _themeProvider.lightTheme ? Colors.black : Colors.white,
@@ -60,7 +60,7 @@ class AboutTab extends StatelessWidget {
           ),
           Text(
             host.aboutMeDescription,
-            style: GoogleFonts.montserrat(
+            style: montserratStyle(
               fontSize: height * 0.02,
               color: Colors.grey[500],
               height: 2.0,
@@ -83,7 +83,7 @@ class AboutTab extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: Text(
               "Technologies I have worked with:",
-              style: GoogleFonts.montserrat(
+              style: montserratStyle(
                   color: kPrimaryColor, fontSize: height * 0.018),
             ),
           ),
@@ -115,7 +115,7 @@ class AboutTab extends StatelessWidget {
                 children: [
                   AboutMeMetaData(
                     data: "Name",
-                    information: "강영길",
+                    information: host.name,
                   ),
                   AboutMeMetaData(
                     data: "Birth year",
@@ -131,7 +131,7 @@ class AboutTab extends StatelessWidget {
                 children: [
                   AboutMeMetaData(
                     data: "Email",
-                    information: "rkd2468@icloud.ocm",
+                    information: host.email,
                   ),
                   AboutMeMetaData(
                     data: "From",

@@ -2,12 +2,12 @@ import 'package:flip_card/flip_card.dart';
 import 'package:flutter/material.dart';
 import 'package:folio/animations/bottomAnimation.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/adaptiveText.dart';
 import 'package:folio/widget/customBtn.dart';
 import 'package:folio/widget/customTextHeading.dart';
 import 'package:folio/widget/serviceCard.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:folio/constants.dart';
 import 'package:provider/provider.dart';
 
@@ -118,7 +118,7 @@ class ServiceCardBackWidget extends StatelessWidget {
       children: [
         AdaptiveText(
           serviceSectionModel.description,
-          style: GoogleFonts.montserrat(
+          style: montserratStyle(
             color: _themeProvider.lightTheme ? Colors.black : Colors.white,
             fontSize: height * 0.015,
             letterSpacing: 2.0,

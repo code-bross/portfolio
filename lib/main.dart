@@ -20,7 +20,7 @@ class MyApp extends StatefulWidget {
 }
 
 class _MyAppState extends State<MyApp> {
-  ThemeProvider _themeProvider = ThemeProvider();
+  final ThemeProvider _themeProvider = ThemeProvider();
 
   void getCurrentAppTheme() async {
     _themeProvider.lightTheme = await _themeProvider.darkThemePref.getTheme();
@@ -28,25 +28,35 @@ class _MyAppState extends State<MyApp> {
 
   @override
   void initState() {
-    getCurrentAppTheme();
     super.initState();
+    getCurrentAppTheme();
+  }
+
+  @override
+  void dispose() {
+    _themeProvider.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (context) => ThemeProvider()),
-      ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Portfolio',
-        theme: ThemeStyles.themeData(_themeProvider.lightTheme, context),
-        initialRoute: "/",
-        routes: {
-          "/": (context) => MainPage(),
-          "/workTogether": (context) => GetInTouch(),
-          "/details": (context) => ServiceDetails(projectModel: projects[0],)
+    return ChangeNotifierProvider<ThemeProvider>.value(
+      value: _themeProvider,
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, _) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'Portfolio',
+            theme: ThemeStyles.themeData(themeProvider.lightTheme, context),
+            initialRoute: "/",
+            routes: {
+              "/": (context) => MainPage(),
+              "/workTogether": (context) => GetInTouch(),
+              "/details": (context) => ServiceDetails(
+                    projectModel: projects[0],
+                  ),
+            },
+          );
         },
       ),
     );

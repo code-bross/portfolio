@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:folio/provider/themeProvider.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:provider/provider.dart';
 import '../../widget/skill_item.dart';
 
@@ -22,7 +22,7 @@ class SkillMobile extends StatelessWidget {
               children: [
                 Text(
                   "Skills",
-                  style: GoogleFonts.montserrat(
+                  style: montserratStyle(
                       color: _themeProvider.lightTheme
                           ? Colors.black
                           : Colors.white,

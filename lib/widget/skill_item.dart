@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../constants.dart';
 import '../provider/themeProvider.dart';
+import '../provider/themeStyles.dart';
 
 List<Widget> skillWidgets(ThemeProvider themeProvider) {
   return skills
@@ -18,7 +18,7 @@ List<Widget> skillWidgets(ThemeProvider themeProvider) {
                   height: 38.0,
                   child: Text(
                     skill.skill,
-                    style: GoogleFonts.montserrat(
+                    style: montserratStyle(
                       fontWeight: FontWeight.w300,
                       fontSize: 14.0,
                       color: themeProvider.lightTheme ? Colors.white : Colors.black,

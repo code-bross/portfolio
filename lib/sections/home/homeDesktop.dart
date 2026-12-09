@@ -4,9 +4,9 @@ import 'package:folio/animations/bottomAnimation.dart';
 import 'package:folio/animations/entranceFader.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/adaptiveText.dart';
 import 'package:folio/widget/socialMediaIcon.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class HomeDesktop extends StatelessWidget {
@@ -24,16 +24,15 @@ class HomeDesktop extends StatelessWidget {
           Positioned(
             top: width < 1200 ? height * 0.15 : height * 0.1,
             right: width * 0.01,
-            child: Opacity(
-              opacity: 0.9,
-              child: EntranceFader(
-                offset: Offset(0, 0),
-                delay: Duration(seconds: 1),
-                duration: Duration(milliseconds: 800),
-                child: Image.asset(
-                  'assets/sakun_2.png',
-                  height: width < 1200 ? height * 0.8 : height * 0.85,
-                ),
+            child: EntranceFader(
+              offset: Offset.zero,
+              delay: const Duration(milliseconds: 120),
+              duration: const Duration(milliseconds: 350),
+              child: Image.asset(
+                'assets/sakun_2.png',
+                height: width < 1200 ? height * 0.8 : height * 0.85,
+                opacity: const AlwaysStoppedAnimation(0.9),
+                gaplessPlayback: true,
               ),
             ),
           ),
@@ -48,7 +47,7 @@ class HomeDesktop extends StatelessWidget {
                     children: [
                       AdaptiveText(
                         "WELCOME TO MY PORTFOLIO! ",
-                        style: GoogleFonts.montserrat(
+                        style: montserratStyle(
                           fontSize: height * 0.03,
                           fontWeight: FontWeight.w300,
                           color: _themeProvider.lightTheme
@@ -57,12 +56,13 @@ class HomeDesktop extends StatelessWidget {
                         ),
                       ),
                       EntranceFader(
-                        offset: Offset(0, 0),
-                        delay: Duration(seconds: 2),
-                        duration: Duration(milliseconds: 800),
+                        offset: Offset.zero,
+                        delay: const Duration(milliseconds: 180),
+                        duration: const Duration(milliseconds: 350),
                         child: Image.asset(
                           "assets/hi.webp",
                           height: height * 0.05,
+                          gaplessPlayback: true,
                         ),
                       ),
                     ],
@@ -72,7 +72,7 @@ class HomeDesktop extends StatelessWidget {
                   ),
                   AdaptiveText(
                     host.nickName,
-                    style: GoogleFonts.montserrat(
+                    style: montserratStyle(
                         fontSize: width < 1200 ? height * 0.085 : height * 0.095,
                         fontWeight: FontWeight.w100,
                         color: _themeProvider.lightTheme
@@ -82,7 +82,7 @@ class HomeDesktop extends StatelessWidget {
                   ),
                   AdaptiveText(
                     host.name,
-                    style: GoogleFonts.montserrat(
+                    style: montserratStyle(
                         color: _themeProvider.lightTheme
                             ? Colors.black
                             : Colors.white,
@@ -91,31 +91,33 @@ class HomeDesktop extends StatelessWidget {
                         letterSpacing: 5.0),
                   ),
                   EntranceFader(
-                    offset: Offset(-10, 0),
-                    delay: Duration(seconds: 1),
-                    duration: Duration(milliseconds: 800),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.play_arrow_rounded,
-                          color: kPrimaryColor,
-                        ),
-                        AnimatedTextKit(
-                            isRepeatingAnimation: false,
-                            pause: Duration(milliseconds: 200),
-                            animatedTexts: host.positions
-                                .map((e) => TypewriterAnimatedText(
-                                      e,
-                                      textStyle: GoogleFonts.montserrat(
-                                        fontSize: height * 0.03,
-                                        fontWeight: FontWeight.w200,
-                                        color: _themeProvider.lightTheme
-                                            ? Colors.black
-                                            : Colors.white,
-                                      ),
-                                    ))
-                                .toList())
-                      ],
+                    offset: const Offset(-10, 0),
+                    delay: const Duration(milliseconds: 120),
+                    duration: const Duration(milliseconds: 350),
+                    child: RepaintBoundary(
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.play_arrow_rounded,
+                            color: kPrimaryColor,
+                          ),
+                          AnimatedTextKit(
+                              isRepeatingAnimation: false,
+                              pause: const Duration(milliseconds: 200),
+                              animatedTexts: host.positions
+                                  .map((e) => TypewriterAnimatedText(
+                                        e,
+                                        textStyle: montserratStyle(
+                                          fontSize: height * 0.03,
+                                          fontWeight: FontWeight.w200,
+                                          color: _themeProvider.lightTheme
+                                              ? Colors.black
+                                              : Colors.white,
+                                        ),
+                                      ))
+                                  .toList())
+                        ],
+                      ),
                     ),
                   ),
                   SizedBox(

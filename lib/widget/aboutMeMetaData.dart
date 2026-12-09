@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:folio/provider/themeProvider.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:provider/provider.dart';
 
 class AboutMeMetaData extends StatelessWidget {
@@ -27,7 +27,7 @@ class AboutMeMetaData extends StatelessWidget {
           children: [
             TextSpan(
               text: "$data: ",
-              style: GoogleFonts.montserrat(
+              style: montserratStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: height * 0.018,
                 color: _themeProvider.lightTheme ? Colors.black : Colors.white,
@@ -35,7 +35,7 @@ class AboutMeMetaData extends StatelessWidget {
             ),
             TextSpan(
               text: " $information\n",
-              style: GoogleFonts.montserrat(
+              style: montserratStyle(
                 fontWeight: FontWeight.w300,
                 fontSize: height * 0.018,
                 letterSpacing: 1.0,

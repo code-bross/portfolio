@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
+import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/adaptiveText.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../sections/serviceDetails/serviceDetails.dart';
 
@@ -59,98 +59,109 @@ class _ProjectCardState extends State<ProjectCard> {
     final hasDetails = project.storeImages.isNotEmpty;
     final borderRadius = BorderRadius.circular(20);
 
-    return SizedBox(
-      width: widget.cardWidth,
-      child: Material(
-        color: lightTheme ? Colors.white : const Color(0xff171717),
-        shape: RoundedRectangleBorder(
-          borderRadius: borderRadius,
-          side: BorderSide(
-            color: isHover
-                ? accent
-                : (lightTheme
-                    ? const Color(0xffe5e5e5)
-                    : const Color(0xff333333)),
+    return RepaintBoundary(
+      child: SizedBox(
+        width: widget.cardWidth,
+        child: Material(
+          color: lightTheme ? Colors.white : const Color(0xff171717),
+          shape: RoundedRectangleBorder(
+            borderRadius: borderRadius,
+            side: BorderSide(
+              color: isHover
+                  ? accent
+                  : (lightTheme
+                      ? const Color(0xffe5e5e5)
+                      : const Color(0xff333333)),
+            ),
           ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: hasDetails ? _openDetails : null,
-          onHover: (value) => setState(() => isHover = value),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (project.backgroundImage.isNotEmpty)
-                Ink(
-                  height: widget.cardWidth * 9 / 16,
-                  decoration: BoxDecoration(
-                    color: lightTheme
-                        ? const Color(0xfff5f5f5)
-                        : const Color(0xff222222),
-                    image: DecorationImage(
-                      image: AssetImage(project.backgroundImage),
-                      fit: BoxFit.contain,
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: hasDetails ? _openDetails : null,
+            onHover: (value) {
+              if (isHover != value) setState(() => isHover = value);
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (project.backgroundImage.isNotEmpty)
+                  Ink(
+                    height: widget.cardWidth * 9 / 16,
+                    decoration: BoxDecoration(
+                      color: lightTheme
+                          ? const Color(0xfff5f5f5)
+                          : const Color(0xff222222),
+                      image: DecorationImage(
+                        image: ResizeImage.resizeIfNeeded(
+                          (widget.cardWidth * 2).round().clamp(320, 1024),
+                          null,
+                          AssetImage(project.backgroundImage),
+                        ),
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
-                ),
-              Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (project.icon.isNotEmpty) ...[
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Image.asset(
-                          project.icon,
-                          width: 40,
-                          height: 40,
-                          fit: BoxFit.contain,
+                Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (project.icon.isNotEmpty) ...[
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Image.asset(
+                            project.icon,
+                            width: 40,
+                            height: 40,
+                            cacheWidth: 80,
+                            cacheHeight: 80,
+                            fit: BoxFit.contain,
+                            gaplessPlayback: true,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                      Text(
+                        project.title,
+                        style: TextStyle(
+                          color: foreground,
+                          fontSize: 22,
+                          height: 1.4,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const SizedBox(height: 20),
-                    ],
-                    Text(
-                      project.title,
-                      style: TextStyle(
-                        color: foreground,
-                        fontSize: 22,
-                        height: 1.4,
-                        fontWeight: FontWeight.w700,
+                      const SizedBox(height: 10),
+                      Text(
+                        project.subTitle,
+                        style: TextStyle(
+                          color: secondary,
+                          fontSize: 16,
+                          height: 1.65,
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      project.subTitle,
-                      style: TextStyle(
-                        color: secondary,
-                        fontSize: 16,
-                        height: 1.65,
-                      ),
-                    ),
-                    if (hasDetails) ...[
-                      const SizedBox(height: 24),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              "프로젝트 상세 보기",
-                              style: TextStyle(
-                                color: accent,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w600,
+                      if (hasDetails) ...[
+                        const SizedBox(height: 24),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                "프로젝트 상세 보기",
+                                style: TextStyle(
+                                  color: accent,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
-                          ),
-                          Icon(Icons.arrow_forward, color: accent, size: 20),
-                        ],
-                      ),
+                            Icon(Icons.arrow_forward, color: accent, size: 20),
+                          ],
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -241,7 +252,7 @@ class _ProjectCardState extends State<ProjectCard> {
                             Text(
                               widget.projectModel.title,
                               textAlign: TextAlign.center,
-                              style: GoogleFonts.montserrat(
+                              style: montserratStyle(
                                 fontSize: height * 0.015,
                                 letterSpacing: 1.5,
                                 fontWeight: FontWeight.w400,
@@ -264,7 +275,7 @@ class _ProjectCardState extends State<ProjectCard> {
                   AdaptiveText(
                     widget.projectModel.title,
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.montserrat(
+                    style: montserratStyle(
                       fontSize: height * 0.02,
                       letterSpacing: 1.5,
                       fontWeight: FontWeight.w400,
@@ -277,7 +288,7 @@ class _ProjectCardState extends State<ProjectCard> {
                 AdaptiveText(
                   widget.projectModel.subTitle,
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.montserrat(
+                  style: montserratStyle(
                     fontSize: height * 0.015,
                     letterSpacing: 2.0,
                     color:
