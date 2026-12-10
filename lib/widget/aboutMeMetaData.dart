@@ -12,38 +12,39 @@ class AboutMeMetaData extends StatelessWidget {
     Key? key,
     required this.data,
     required this.information,
-    this.alignment = Alignment.center, // Default value for alignment
+    this.alignment = Alignment.centerLeft,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
-    double height = MediaQuery.of(context).size.height;
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
 
     return Align(
       alignment: alignment,
-      child: RichText(
-        text: TextSpan(
-          children: [
-            TextSpan(
-              text: "$data: ",
-              style: montserratStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: height * 0.018,
-                color: _themeProvider.lightTheme ? Colors.black : Colors.white,
-              ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            data.toUpperCase(),
+            style: montserratStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 11,
+              letterSpacing: 1.4,
+              color: palette.muted,
             ),
-            TextSpan(
-              text: " $information\n",
-              style: montserratStyle(
-                fontWeight: FontWeight.w300,
-                fontSize: height * 0.018,
-                letterSpacing: 1.0,
-                color: _themeProvider.lightTheme ? Colors.black : Colors.white,
-              ),
+          ),
+          const SizedBox(height: 4),
+          SelectableText(
+            information,
+            style: montserratStyle(
+              fontWeight: FontWeight.w500,
+              fontSize: 15,
+              color: palette.foreground,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -36,35 +36,22 @@ class _ServiceCardState extends State<ServiceCard> {
 
   @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
-    double height = MediaQuery.of(context).size.height;
-    double width = MediaQuery.of(context).size.width;
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
 
-    final bool lightTheme = _themeProvider.lightTheme;
     final BoxDecoration cardDecoration = BoxDecoration(
-      color: lightTheme ? Colors.white : Colors.grey[900],
-      borderRadius: BorderRadius.circular(8.0),
+      color: palette.surface,
+      borderRadius: BorderRadius.circular(20.0),
       border: Border.all(
-        color: isHover
-            ? kPrimaryColor
-            : (lightTheme ? const Color(0xffe5e5e5) : const Color(0xff333333)),
-        width: isHover ? 2.0 : 1.0,
+        color: isHover ? palette.accent : palette.border,
+        width: 1.0,
       ),
-      boxShadow: isHover
-          ? [
-              BoxShadow(
-                color: kPrimaryColor.withAlpha(60),
-                blurRadius: 4.0,
-                offset: const Offset(0.0, 2.0),
-              )
-            ]
-          : null,
     );
 
     return SelectionContainer.disabled(
       child: InkWell(
+        borderRadius: BorderRadius.circular(20.0),
         onTap: () {
-          // Open the service link if available
           if (widget.serviceLink != null && widget.serviceLink!.isNotEmpty) {
             _launchURL(widget.serviceLink!);
           }
@@ -79,68 +66,72 @@ class _ServiceCardState extends State<ServiceCard> {
         },
         child: RepaintBoundary(
           child: FlipCard(
-          flipOnTouch: kIsWeb ? false : true,
-          key: cardKey,
-          back: Container(
-            width: widget.cardWidth,
-            height: widget.cardHeight,
-            padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-            decoration: cardDecoration,
-            child: widget.cardBack ?? Container(), // Default to an empty container if no back widget provided
-          ),
-          front: Container(
-            width: widget.cardWidth,
-            height: widget.cardHeight,
-            padding: EdgeInsets.symmetric(vertical: 8.0, horizontal: 12.0),
-            decoration: cardDecoration,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
-                widget.serviceIcon,
-                height: height * 0.125,
-                gaplessPlayback: true,
-              ),
-              SizedBox(
-                height: height * 0.02,
-              ),
-              if (widget.serviceTitle != null)
-                Text(
-                  widget.serviceTitle!,
-                  textAlign: TextAlign.center,
-                  style: montserratStyle(
-                    fontSize: height * 0.022,
-                    letterSpacing: 2.0,
-                    fontWeight: FontWeight.w500,
-                    color: _themeProvider.lightTheme ? Colors.black : Colors.white,
-                  ),
-                ),
-              // Display the description if available
-              if (widget.serviceDescription != null)
-                SizedBox(
-                  height: height * 0.01,
-                ),
-              if (widget.serviceDescription != null)
-                Expanded(
-                  child: Text(
-                    widget.serviceDescription!,
-                    textAlign: TextAlign.center,
-                    style: montserratStyle(
-                      color: _themeProvider.lightTheme
-                          ? Colors.black
-                          : Colors.white,
-                      fontSize: height * 0.015,
-                      letterSpacing: 2.0,
-                      fontWeight: FontWeight.w200,
-                      height: width < 900 ? 1.5 : 1.8,
+            flipOnTouch: kIsWeb ? false : true,
+            key: cardKey,
+            back: Container(
+              width: widget.cardWidth,
+              height: widget.cardHeight,
+              padding: const EdgeInsets.all(20.0),
+              decoration: cardDecoration,
+              child: widget.cardBack ?? const SizedBox.shrink(),
+            ),
+            front: Container(
+              width: widget.cardWidth,
+              height: widget.cardHeight,
+              padding: const EdgeInsets.all(28.0),
+              decoration: cardDecoration,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    width: 64,
+                    height: 64,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: palette.surfaceSubtle,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: palette.border),
+                    ),
+                    child: Image.asset(
+                      widget.serviceIcon,
+                      fit: BoxFit.contain,
+                      gaplessPlayback: true,
                     ),
                   ),
-                ),
-            ],
+                  const SizedBox(height: 20),
+                  if (widget.serviceTitle != null)
+                    Text(
+                      widget.serviceTitle!,
+                      textAlign: TextAlign.center,
+                      style: montserratStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.2,
+                        color: palette.foreground,
+                      ),
+                    ),
+                  if (widget.serviceDescription != null) ...[
+                    const SizedBox(height: 10),
+                    Expanded(
+                      child: Text(
+                        widget.serviceDescription!,
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: montserratStyle(
+                          color: palette.secondary,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          height: 1.6,
+                        ),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
           ),
         ),
-      ),
-      ),
       ),
     );
   }

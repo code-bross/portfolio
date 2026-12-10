@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:folio/constants.dart';
 import 'package:folio/provider/themeProvider.dart';
 import 'package:folio/provider/themeStyles.dart';
 import 'package:folio/widget/adaptiveText.dart';
@@ -7,34 +8,65 @@ import 'package:provider/provider.dart';
 class Footer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final _themeProvider = Provider.of<ThemeProvider>(context);
-    double height = MediaQuery.of(context).size.height;
-    double width = MediaQuery.of(context).size.width;
+    final lightTheme = Provider.of<ThemeProvider>(context).lightTheme;
+    final palette = AppPalette.of(lightTheme);
+    final width = MediaQuery.of(context).size.width;
+    final horizontalPadding = width < 600 ? 20.0 : 40.0;
+
     return Container(
-      margin: EdgeInsets.fromLTRB(0, height * 0.05, 0, 0),
-      height: height * 0.07,
-      width: width,
-      color: _themeProvider.lightTheme ? Colors.white : Colors.grey[900],
+      margin: const EdgeInsets.only(top: 40),
+      width: double.infinity,
+      decoration: BoxDecoration(
+        color: palette.background,
+        border: Border(top: BorderSide(color: palette.border)),
+      ),
+      padding: EdgeInsets.symmetric(
+        horizontal: horizontalPadding,
+        vertical: 28,
+      ),
       child: Center(
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AdaptiveText(
-              "Developed in 💙 with ",
-              textAlign: TextAlign.start,
-              style: montserratStyle(
-                fontWeight: FontWeight.w300,
-                color: _themeProvider.lightTheme ? Colors.black : Colors.white,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            runAlignment: WrapAlignment.center,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 16,
+            runSpacing: 8,
+            children: [
+              AdaptiveText(
+                "© ${host.name} · ${host.nickName}",
+                textAlign: TextAlign.start,
+                style: montserratStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: palette.secondary,
+                ),
               ),
-            ),
-            InkWell(
-              onTap: () => {},
-              child: Text(
-                "Flutter",
-                style: TextStyle(color: Colors.blue),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AdaptiveText(
+                    "Built with ",
+                    textAlign: TextAlign.start,
+                    style: montserratStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      color: palette.muted,
+                    ),
+                  ),
+                  Text(
+                    "Flutter",
+                    style: montserratStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: palette.accent,
+                    ),
+                  ),
+                ],
               ),
-            )
-          ],
+            ],
+          ),
         ),
       ),
     );
